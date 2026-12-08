@@ -1,4 +1,12 @@
-﻿import { sessionService } from './sessionService'
+import {
+  ApiError,
+  createHttpError,
+  createNetworkError,
+  createProtocolError,
+  isAbortError,
+} from './apiError'
+
+import { sessionService } from './sessionService'
 
 export async function apiRequest(path, options = {}) {
   const { token, headers: customHeaders, ...fetchOptions } = options
@@ -12,28 +20,64 @@ export async function apiRequest(path, options = {}) {
     headers.Authorization = `Bearer ${token}`
   }
 
-  const response = await fetch(
-    `${import.meta.env.VITE_API_URL || '/api'}${path}`,
-    { ...fetchOptions, headers }
-  )
+  let response
 
-  if (response.status === 401 && token) {
-    sessionService.clearToken()
-    window.dispatchEvent(new Event('stylenpl:session-expired'))
-    throw new Error('Tu sesión ha expirado. Inicia sesión nuevamente.')
+  try {
+    response = await fetch(
+      `${import.meta.env.VITE_API_URL || '/api'}${path}`,
+      { ...fetchOptions, headers }
+    )
+  } catch (error) {
+    if (isAbortError(error)) {
+      throw error
+    }
+
+    throw createNetworkError(error)
   }
 
-  if (response.status === 204) return null
+  if (response.status === 401 && token) {
+    if (sessionService.clearTokenIfMatches(token)) {
+      window.dispatchEvent(new Event('stylenpl:session-expired'))
+    }
+    throw new ApiError(
+      'Tu sesión ha expirado. Inicia sesión nuevamente.',
+      {
+        status: 401,
+        code: 'SESSION_UNAUTHORIZED',
+        kind: 'http',
+      }
+    )
+  }
 
-  const data = await response.json().catch(() => null)
+  if (
+    response.status === 204 ||
+    response.status === 205
+  ) {
+    return null
+  }
+
+  let data
+
+  try {
+    data = await response.json()
+  } catch (error) {
+    if (isAbortError(error)) {
+      throw error
+    }
+
+    if (!response.ok) {
+      throw createHttpError(response.status, null)
+    }
+
+    if (error instanceof SyntaxError) {
+      throw createProtocolError(error)
+    }
+
+    throw createNetworkError(error)
+  }
 
   if (!response.ok) {
-    const detail = data?.detail
-    throw new Error(
-      typeof detail === 'string'
-        ? detail
-        : 'No se pudo completar la solicitud.'
-    )
+    throw createHttpError(response.status, data)
   }
 
   return data

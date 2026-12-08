@@ -1,36 +1,87 @@
-"""Esquemas de validaciÃ³n para publicaciones de intercambio."""
-
 from datetime import datetime
 from typing import Literal
 
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, ConfigDict, Field
 
-ExchangeStatus = Literal["disponible", "reservado", "intercambiado"]
+from backend.app.schemas.commerce import (
+    ClothingCondition,
+    CommercePublicationData,
+    PublicationMode,
+)
 
 
-class ExchangeCreate(BaseModel):
-    """Datos para publicar una prenda en el mercado."""
+ExchangeStatus = Literal[
+    "disponible",
+    "reservado",
+    "intercambiado",
+    "vendido",
+]
 
-    clothing_id: str = Field(min_length=24, max_length=24)
-    title: str = Field(min_length=5, max_length=120)
-    description: str = Field(min_length=10, max_length=500)
+
+class ExchangeCreate(CommercePublicationData):
+    clothing_id: str = Field(
+        min_length=24,
+        max_length=24,
+        pattern=r"^[a-fA-F0-9]{24}$",
+    )
+
+    title: str = Field(
+        min_length=5,
+        max_length=120,
+    )
+
+    description: str = Field(
+        min_length=10,
+        max_length=500,
+    )
 
 
 class ExchangeResponse(ExchangeCreate):
-    """Datos pÃºblicos de una publicaciÃ³n."""
-
     id: str
     owner_id: str
     status: ExchangeStatus
     created_at: datetime
 
-class ExchangeStatusUpdate(BaseModel):
-    """Datos para actualizar el estado de una publicación."""
+    currency: Literal["USD"] = "USD"
 
-    status: ExchangeStatus
+    image_data: str | None = None
+    clothing_category: str | None = None
+    clothing_size: str | None = None
+    clothing_color: str | None = None
+
+
+class ExchangeStatusUpdate(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    status: Literal[
+        "disponible",
+        "reservado",
+        "intercambiado",
+    ]
+
 
 class ExchangeUpdate(BaseModel):
-    """Datos permitidos para editar una publicación existente."""
+    model_config = ConfigDict(extra="forbid")
 
-    title: str | None = Field(default=None, min_length=5, max_length=120)
-    description: str | None = Field(default=None, min_length=10, max_length=500)
+    title: str | None = Field(
+        default=None,
+        min_length=5,
+        max_length=120,
+    )
+
+    description: str | None = Field(
+        default=None,
+        min_length=10,
+        max_length=500,
+    )
+
+    mode: PublicationMode | None = None
+
+    price_cents: int | None = Field(
+        default=None,
+        strict=True,
+        ge=1,
+        le=1000000,
+    )
+
+    condition: ClothingCondition | None = None

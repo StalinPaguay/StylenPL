@@ -48,8 +48,16 @@ class ExchangeRequestService:
 
                     if exchange is None:
                         raise ValueError(
-                            "Esta publicación ya no está disponible. "
-                            "Actualiza el catálogo para consultar otros intercambios."
+                            "Esta publicación no está disponible para intercambio. "
+                            "Actualiza el catálogo e intenta nuevamente."
+                        )
+
+                    if exchange.get("mode", "intercambio") not in {
+                        "intercambio",
+                        "ambos",
+                    }:
+                        raise ValueError(
+                            "Esta publicacion solo admite compras"
                         )
 
                     if exchange["owner_id"] == requester_id:
@@ -87,7 +95,15 @@ class ExchangeRequestService:
     async def serialize_with_exchange_status(self, item):
         result = self.serialize(item)
         exchange = await self.exchange_repository.find_by_id(item["exchange_id"])
-        result["exchange_status"] = exchange["status"] if exchange else None
+        result["exchange_status"] = (
+            exchange["status"] if exchange else None
+        )
+
+        result["exchange_mode"] = (
+            exchange.get("mode", "intercambio")
+            if exchange else None
+        )
+
         return result
 
     async def list_sent(self, requester_id):
@@ -137,7 +153,17 @@ class ExchangeRequestService:
                         item["exchange_id"], item["owner_id"], session=session
                     )
                     if reserved is None:
-                        raise ValueError("La publicación ya no está disponible")
+                        raise ValueError(
+                            "La publicacion ya no esta disponible para intercambio"
+                        )
+
+                    if reserved.get("mode", "intercambio") not in {
+                        "intercambio",
+                        "ambos",
+                    }:
+                        raise ValueError(
+                            "La modalidad actual no permite intercambios"
+                        )
 
                     updated = await self.repository.update_status(
                         request_id, "pendiente", new_status, session=session

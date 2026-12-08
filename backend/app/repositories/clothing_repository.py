@@ -21,26 +21,44 @@ class ClothingRepository:
         cursor = self.collection.find({"owner_id": owner_id})
         return await cursor.to_list(length=100)
 
-    async def find_by_id_and_owner(self, clothing_id: str, owner_id: str):
+    async def find_by_id_and_owner(
+        self,
+        clothing_id: str,
+        owner_id: str,
+        session=None,
+    ):
         """Buscar una prenda perteneciente a un usuario."""
         if not ObjectId.is_valid(clothing_id):
             return None
 
         return await self.collection.find_one(
-            {"_id": ObjectId(clothing_id), "owner_id": owner_id}
+            {"_id": ObjectId(clothing_id), "owner_id": owner_id},
+            session=session,
         )
 
-    async def delete(self, clothing_id: str, owner_id: str):
+    async def delete(
+        self,
+        clothing_id: str,
+        owner_id: str,
+        session=None,
+    ):
         """Eliminar una prenda únicamente si pertenece al usuario."""
         if not ObjectId.is_valid(clothing_id):
             return False
 
         result = await self.collection.delete_one(
-            {"_id": ObjectId(clothing_id), "owner_id": owner_id}
+            {"_id": ObjectId(clothing_id), "owner_id": owner_id},
+            session=session,
         )
         return result.deleted_count == 1
 
-    async def update(self, clothing_id: str, owner_id: str, changes: dict):
+    async def update(
+        self,
+        clothing_id: str,
+        owner_id: str,
+        changes: dict,
+        session=None,
+    ):
         """Actualizar una prenda únicamente si pertenece al usuario."""
         if not ObjectId.is_valid(clothing_id):
             return None
@@ -53,7 +71,41 @@ class ClothingRepository:
         if changes:
             await self.collection.update_one(
                 query,
-                {"$set": changes},
+                {
+                    "$set": changes,
+                    "$inc": {"integrity_version": 1},
+                },
+                session=session,
             )
 
-        return await self.collection.find_one(query)
+        return await self.collection.find_one(
+            query,
+            session=session,
+        )
+
+
+    async def touch_by_owner(
+        self,
+        clothing_id: str,
+        owner_id: str,
+        session,
+    ):
+        if session is None or not session.in_transaction:
+            raise ValueError(
+                "Se requiere una transaccion activa"
+            )
+
+        if not ObjectId.is_valid(clothing_id):
+            return None
+
+        return await self.collection.find_one_and_update(
+            {
+                "_id": ObjectId(clothing_id),
+                "owner_id": owner_id,
+            },
+            {
+                "$inc": {"integrity_version": 1},
+            },
+            return_document=True,
+            session=session,
+        )

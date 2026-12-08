@@ -1,4 +1,4 @@
-﻿import { useEffect, useState } from 'react'
+import { useEffect, useState } from 'react'
 import ClothingForm from '../components/ClothingForm'
 import ClothingList from '../components/ClothingList'
 import WardrobeStats from '../components/WardrobeStats'
@@ -55,7 +55,7 @@ export default function WardrobePage({ token, onLogout }) {
         <div className="wardrobe-brand">
           <span className="wardrobe-brand-symbol">✳</span>
           <div>
-            <strong>StyleInPL</strong>
+            <strong>StylenPL</strong>
             <small>ARMARIO VIRTUAL · MODA CIRCULAR</small>
           </div>
         </div>

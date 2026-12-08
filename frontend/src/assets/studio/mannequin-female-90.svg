@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg"
+     width="360"
+     height="640"
+     viewBox="0 0 360 640"
+     role="img"
+     aria-labelledby="title description"
+     data-angle="90">
+
+  <title id="title">Maniqui Femenino - Lateral</title>
+
+  <desc id="description">
+    Modelo vectorial para visualizar combinaciones
+    de prendas. No representa medidas reales.
+  </desc>
+
+  <defs>
+    <linearGradient id="surface"
+                    x1="0%" y1="0%"
+                    x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#B8C5BD"/>
+      <stop offset="48%" stop-color="#E0E6E1"/>
+      <stop offset="100%" stop-color="#BCC9C1"/>
+    </linearGradient>
+  </defs>
+
+  <g id="mannequin"
+     fill="url(#surface)"
+     stroke="#87998E"
+     stroke-width="2"
+     stroke-linejoin="round">
+
+    <path id="neck"
+          d="M164 106 H196 V127 H164 Z"/>
+
+    <path id="body" d="M165 122 Q145 133 143 158 L149 260 Q137 300 135 334 Q131 358 148 390 L156 480 L154 577 L145 593 Q141 605 155 605 H202 Q215 605 209 595 L184 577 L187 480 L203 390 Q218 350 205 329 L192 260 L199 165 Q201 137 190 122 Z"/>
+
+    <ellipse cx="180" cy="67" rx="31" ry="45"/>
+
+    
+    <path id="visible-arm"
+          d="M165 146 Q180 137 190 151
+             L190 245 L183 335
+             Q182 350 172 350
+             Q162 350 162 335
+             L158 245 L158 164 Z"/>
+
+  </g>
+</svg>

@@ -1,4 +1,4 @@
-﻿"""Dependencia para proteger rutas mediante JWT."""
+"""Dependencia para proteger rutas mediante JWT."""
 
 from fastapi import Depends, HTTPException, status
 from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
@@ -6,13 +6,14 @@ from jwt import InvalidTokenError
 
 from backend.app.core.security import decode_access_token
 from backend.app.repositories.user_repository import UserRepository
+from backend.app.schemas.user import UserRole
 
 bearer_scheme = HTTPBearer()
 
 
-async def get_current_user_id(
+async def get_current_user(
     credentials: HTTPAuthorizationCredentials = Depends(bearer_scheme),
-) -> str:
+) -> dict:
     """Validar el JWT y comprobar que la sesión siga vigente."""
     try:
         user_id, token_version = decode_access_token(
@@ -42,4 +43,48 @@ async def get_current_user_id(
             headers={"WWW-Authenticate": "Bearer"},
         )
 
-    return user_id
+    role = user.get("role", UserRole.USER.value)
+
+    if role not in (UserRole.USER.value, UserRole.ADMIN.value):
+        raise HTTPException(
+            status_code=status.HTTP_403_FORBIDDEN,
+            detail="Rol de usuario no autorizado.",
+        )
+
+    return {
+        "id": str(user["_id"]),
+        "role": role,
+    }
+
+
+async def get_current_user_id(
+    user: dict = Depends(get_current_user),
+) -> str:
+    """Obtener el identificador de la cuenta autenticada."""
+    return user["id"]
+
+
+async def require_admin(
+    user: dict = Depends(get_current_user),
+) -> str:
+    """Permitir acceso exclusivamente a administradores."""
+    if user["role"] != UserRole.ADMIN.value:
+        raise HTTPException(
+            status_code=status.HTTP_403_FORBIDDEN,
+            detail="Se requieren permisos de administrador.",
+        )
+
+    return user["id"]
+
+
+async def require_standard_user(
+    user: dict = Depends(get_current_user),
+) -> str:
+    """Permitir acceso exclusivamente a usuarios estandar."""
+    if user["role"] != UserRole.USER.value:
+        raise HTTPException(
+            status_code=status.HTTP_403_FORBIDDEN,
+            detail="Esta operaci\u00f3n requiere una cuenta de usuario.",
+        )
+
+    return user["id"]

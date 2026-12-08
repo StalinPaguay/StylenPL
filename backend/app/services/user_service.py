@@ -1,8 +1,9 @@
-﻿"""Servicio de usuarios y seguridad de contraseñas."""
+"""Servicio de usuarios y seguridad de contraseñas."""
 
 from pwdlib import PasswordHash
 
 from backend.app.repositories.user_repository import UserRepository
+from backend.app.schemas.user import UserRole
 
 password_hash = PasswordHash.recommended()
 
@@ -26,6 +27,7 @@ class UserService:
             "hashed_password": password_hash.hash(user_data.password),
             "is_active": True,
             "token_version": 0,
+            "role": UserRole.USER.value,
         }
 
         user = await self.repository.create(document)
@@ -35,6 +37,7 @@ class UserService:
             "name": user["name"],
             "email": user["email"],
             "is_active": user["is_active"],
+            "role": user.get("role", UserRole.USER.value),
         }
 
     async def update_profile(self, user_id: str, data):
@@ -54,6 +57,7 @@ class UserService:
             "name": user["name"],
             "email": user["email"],
             "is_active": user["is_active"],
+            "role": user.get("role", UserRole.USER.value),
         }
     async def change_password(self, user_id: str, data):
         """Verificar la contraseña actual y guardar el nuevo hash."""

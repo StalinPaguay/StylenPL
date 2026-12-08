@@ -1,4 +1,4 @@
-﻿import { useState } from 'react'
+import { useState } from 'react'
 import { authService } from '../services/authService'
 
 export default function LoginPage({ onLogin, sessionMessage = '' }) {
@@ -55,7 +55,7 @@ export default function LoginPage({ onLogin, sessionMessage = '' }) {
         <div className="login-panel-inner">
           <div className="login-brand">
             <span className="login-brand-icon">✳</span>
-            <span>StyleInPL</span>
+            <span>StylenPL</span>
           </div>
 
           <div className="login-heading">

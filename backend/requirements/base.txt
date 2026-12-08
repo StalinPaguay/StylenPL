@@ -25,3 +25,4 @@ python-multipart==0.0.33
 
 # Validacion de correo electronico
 email-validator==2.3.0
+Pillow==12.3.0

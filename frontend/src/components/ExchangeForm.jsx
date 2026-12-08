@@ -1,4 +1,4 @@
-﻿import { useState } from 'react'
+import { useState } from 'react'
 import FeedbackMessage from './FeedbackMessage'
 import { exchangeService, exchangeEditService } from '../services/exchangeService'
 
@@ -59,22 +59,22 @@ function ExchangeFormFields({
     }
 
     if (title.length < 5) {
-      setError('El tÃƒÂ­tulo debe tener al menos 5 caracteres.')
+      setError('El título debe tener al menos 5 caracteres.')
       return
     }
 
     if (title.length > 120) {
-      setError('El tÃƒÂ­tulo no puede superar los 120 caracteres.')
+      setError('El título no puede superar los 120 caracteres.')
       return
     }
 
     if (description.length < 10) {
-      setError('La descripciÃƒÂ³n debe tener al menos 10 caracteres.')
+      setError('La descripción debe tener al menos 10 caracteres.')
       return
     }
 
     if (description.length > 500) {
-      setError('La descripciÃƒÂ³n no puede superar los 500 caracteres.')
+      setError('La descripción no puede superar los 500 caracteres.')
       return
     }
 
@@ -133,7 +133,7 @@ function ExchangeFormFields({
           ))}
         </select>
 
-        <label htmlFor="exchange-title">TÃƒÂ­tulo</label>
+        <label htmlFor="exchange-title">Título</label>
         <input
           id="exchange-title"
           name="title"
@@ -145,7 +145,7 @@ function ExchangeFormFields({
         />
         <small>{form.title.length}/120 caracteres</small>
 
-        <label htmlFor="exchange-description">DescripciÃƒÂ³n</label>
+        <label htmlFor="exchange-description">Descripción</label>
         <textarea
           id="exchange-description"
           name="description"

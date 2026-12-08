@@ -1,4 +1,4 @@
-﻿import { apiRequest } from './api'
+import { apiRequest } from './api'
 
 export const authService = {
   register: (data) =>
@@ -11,5 +11,12 @@ export const authService = {
     apiRequest('/auth/login', {
       method: 'POST',
       body: JSON.stringify(data),
+    }),
+
+  me: (token, signal) =>
+    apiRequest('/auth/me', {
+      method: 'GET',
+      token,
+      signal,
     }),
 }

@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg"
+     width="360"
+     height="640"
+     viewBox="0 0 360 640"
+     role="img"
+     aria-labelledby="title description"
+     data-angle="180">
+
+  <title id="title">Maniqui Femenino - Posterior</title>
+
+  <desc id="description">
+    Modelo vectorial para visualizar combinaciones
+    de prendas. No representa medidas reales.
+  </desc>
+
+  <defs>
+    <linearGradient id="surface"
+                    x1="0%" y1="0%"
+                    x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#B8C5BD"/>
+      <stop offset="48%" stop-color="#E0E6E1"/>
+      <stop offset="100%" stop-color="#BCC9C1"/>
+    </linearGradient>
+  </defs>
+
+  <g id="mannequin"
+     fill="url(#surface)"
+     stroke="#87998E"
+     stroke-width="2"
+     stroke-linejoin="round">
+
+    <path id="neck"
+          d="M164 106 H196 V127 H164 Z"/>
+
+    <path id="body" d="M164 122 Q147 129 128 135 Q112 141 107 159 L83 252 L65 340 Q64 355 75 357 Q86 357 91 342 L114 260 L137 193 L142 279 Q127 309 125 335 Q124 358 136 390 L147 480 L147 577 L133 593 Q128 605 144 605 H169 L174 481 L180 366 L186 481 L191 605 H216 Q232 605 227 593 L213 577 L213 480 L224 390 Q236 358 235 335 Q233 309 218 279 L223 193 L246 260 L269 342 Q274 357 285 357 Q296 355 295 340 L277 252 L253 159 Q248 141 232 135 Q213 129 196 122 Z"/>
+
+    <ellipse cx="180" cy="67" rx="36" ry="45"/>
+
+    
+    <path d="M180 145 V305"
+          fill="none"
+          stroke="#A7B5AC"
+          stroke-width="1.5"/>
+
+  </g>
+</svg>

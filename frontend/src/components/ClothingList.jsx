@@ -1,6 +1,7 @@
-﻿import { useMemo, useState } from 'react'
+import { useMemo, useState } from 'react'
 import { clothingService } from '../services/clothingService'
 import FeedbackMessage from './FeedbackMessage'
+import ClothingImage from './ClothingImage'
 
 export default function ClothingList({ token, clothes, onDeleted, onEdit }) {
   const [search, setSearch] = useState('')
@@ -97,13 +98,33 @@ export default function ClothingList({ token, clothes, onDeleted, onEdit }) {
       {filteredClothes.length === 0 ? (
         <p>No se encontraron prendas.</p>
       ) : (
-        <ul>
+        <ul className="clothing-photo-grid">
           {filteredClothes.map((clothing) => (
-            <li key={clothing.id}>
-              <strong>{clothing.name}</strong>
-              <p>Categoría: {clothing.category}</p>
+            <li key={clothing.id} className="clothing-photo-card">
+              <ClothingImage
+                image={clothing.image_data}
+                name={clothing.name}
+                category={clothing.category}
+              />
+
+              <div className="clothing-photo-details">
+              <span className="clothing-category-label">
+                {clothing.category}
+              </span>
+              <strong className="clothing-photo-name">
+                {clothing.name}
+              </strong>
+
               <p>Color: {clothing.color}</p>
               {clothing.size && <p>Talla: {clothing.size}</p>}
+
+              {clothing.description && (
+                <p className="clothing-photo-description">
+                  {clothing.description}
+                </p>
+              )}
+
+              <div className="clothing-photo-actions">
 
               <button
                 type="button"
@@ -120,6 +141,8 @@ export default function ClothingList({ token, clothes, onDeleted, onEdit }) {
               >
                 {deletingId === clothing.id ? 'Eliminando...' : 'Eliminar'}
               </button>
+              </div>
+              </div>
             </li>
           ))}
         </ul>

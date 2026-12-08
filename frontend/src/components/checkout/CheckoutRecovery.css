@@ -1,0 +1,247 @@
+.checkout-recovery {
+  box-sizing: border-box;
+  width: 100%;
+  display: grid;
+  gap: 18px;
+  padding: 24px;
+  border: 1px solid #dce6df;
+  border-radius: 18px;
+  background: #ffffff;
+  color: #20372a;
+  overflow-wrap: anywhere;
+}
+
+.checkout-recovery *,
+.checkout-recovery *::before,
+.checkout-recovery *::after {
+  box-sizing: border-box;
+}
+
+.checkout-recovery__header {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+}
+
+.checkout-recovery__header h2 {
+  margin: 0 0 6px;
+  font-size: 1.3rem;
+  line-height: 1.35;
+  font-weight: 700;
+  color: #174b32;
+}
+
+.checkout-recovery p {
+  margin: 0;
+  line-height: 1.6;
+}
+
+.checkout-recovery__header p {
+  color: #596b60;
+  font-size: 0.94rem;
+}
+
+.checkout-recovery__icon {
+  display: grid;
+  place-items: center;
+  flex: 0 0 48px;
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  background: #edf6ef;
+  font-size: 24px;
+}
+
+.checkout-recovery__warning {
+  display: grid;
+  gap: 7px;
+  padding: 16px;
+  border: 1px solid #ead8ac;
+  border-radius: 12px;
+  background: #fff9ec;
+  color: #674b17;
+}
+
+.checkout-recovery__summary {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin: 0;
+}
+
+.checkout-recovery__summary > div {
+  min-width: 0;
+  display: grid;
+  align-content: start;
+  gap: 7px;
+  padding: 14px;
+  border: 1px solid #dce6df;
+  border-radius: 12px;
+  background: #f7faf8;
+}
+
+.checkout-recovery__summary dt {
+  color: #596b60;
+  font-size: 0.85rem;
+}
+
+.checkout-recovery__summary dd {
+  margin: 0;
+  color: #174b32;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.checkout-recovery__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.checkout-recovery__actions button {
+  min-height: 48px;
+  flex: 1 1 210px;
+  padding: 12px 18px;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  font: inherit;
+  font-weight: 600;
+  line-height: 1.4;
+  cursor: pointer;
+  transition: background-color 150ms ease;
+}
+
+.checkout-recovery__primary {
+  background: #216b45;
+  color: #ffffff;
+}
+
+.checkout-recovery__primary:hover:not(:disabled) {
+  background: #174b32;
+}
+
+.checkout-recovery__secondary {
+  background: #ffffff;
+  color: #174b32;
+  border-color: #9db7a5 !important;
+}
+
+.checkout-recovery__secondary:hover:not(:disabled) {
+  background: #edf6ef;
+}
+
+.checkout-recovery__danger {
+  background: #a52c35;
+  color: #ffffff;
+}
+
+.checkout-recovery__danger:hover:not(:disabled) {
+  background: #82212a;
+}
+
+.checkout-recovery__actions button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.checkout-recovery__actions button:focus-visible {
+  outline: 3px solid #216b45;
+  outline-offset: 3px;
+}
+
+.checkout-recovery__confirmation {
+  display: grid;
+  gap: 14px;
+  padding: 18px;
+  border: 1px solid #e5c1c4;
+  border-radius: 12px;
+  background: #fff7f7;
+}
+
+.checkout-recovery__confirmation h3 {
+  margin: 0;
+  font-size: 1.05rem;
+  color: #82212a;
+}
+
+.checkout-recovery__error {
+  padding: 14px;
+  border: 1px solid #e5c1c4;
+  border-radius: 10px;
+  background: #fff7f7;
+  color: #82212a;
+}
+
+.checkout-recovery__notice {
+  padding: 14px;
+  border: 1px solid #c5ddcd;
+  border-radius: 10px;
+  background: #edf6ef;
+  color: #174b32;
+}
+
+.checkout-recovery__footer {
+  padding-top: 14px;
+  border-top: 1px solid #dce6df;
+  color: #596b60;
+  font-size: 0.85rem;
+  line-height: 1.6;
+}
+
+@media (max-width: 768px) {
+  .checkout-recovery {
+    padding: 20px;
+  }
+
+  .checkout-recovery__summary {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 480px) {
+  .checkout-recovery {
+    gap: 14px;
+    padding: 16px;
+    border-radius: 14px;
+  }
+
+  .checkout-recovery__summary {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .checkout-recovery__actions {
+    flex-direction: column;
+  }
+
+  .checkout-recovery__actions button {
+    flex: 0 0 auto;
+    width: 100%;
+  }
+
+  .checkout-recovery__header h2 {
+    font-size: 1.15rem;
+  }
+}
+
+@media (max-width: 340px) {
+  .checkout-recovery {
+    padding: 12px;
+  }
+
+  .checkout-recovery__header {
+    gap: 10px;
+  }
+
+  .checkout-recovery__icon {
+    flex-basis: 36px;
+    width: 36px;
+    height: 36px;
+    font-size: 18px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .checkout-recovery__actions button {
+    transition: none;
+  }
+}

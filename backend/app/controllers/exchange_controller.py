@@ -1,4 +1,4 @@
-﻿"""Controlador de publicaciones de intercambio."""
+"""Controlador de publicaciones de intercambio."""
 
 from fastapi import HTTPException, status
 
@@ -22,7 +22,10 @@ class ExchangeController:
             raise HTTPException(
                 status_code=(
                     status.HTTP_409_CONFLICT
-                    if "ya tiene una" in message
+                    if (
+                        "ya tiene una" in message
+                        or "prenda vendida" in message
+                    )
                     else status.HTTP_404_NOT_FOUND
                 ),
                 detail=message,
@@ -41,19 +44,19 @@ class ExchangeController:
         return [ExchangeResponse(**item) for item in exchanges]
 
     async def get_by_id(self, exchange_id: str) -> ExchangeResponse:
-        """Consultar una publicaciÃƒÂ³n."""
+        """Consultar una publicación."""
         exchange = await self.service.get_by_id(exchange_id)
 
         if exchange is None:
             raise HTTPException(
                 status_code=status.HTTP_404_NOT_FOUND,
-                detail="PublicaciÃƒÂ³n no encontrada",
+                detail="Publicación no encontrada",
             )
 
         return ExchangeResponse(**exchange)
 
     async def delete(self, exchange_id: str, owner_id: str) -> None:
-        """Eliminar una publicaciÃƒÂ³n propia."""
+        """Eliminar una publicación propia."""
         try:
             deleted = await self.service.delete(exchange_id, owner_id)
         except ValueError as exc:
@@ -65,13 +68,13 @@ class ExchangeController:
         if not deleted:
             raise HTTPException(
                 status_code=status.HTTP_404_NOT_FOUND,
-                detail="PublicaciÃƒÂ³n no encontrada",
+                detail="Publicación no encontrada",
             )
 
     async def update_status(
         self, exchange_id: str, owner_id: str, new_status: str
     ) -> ExchangeResponse:
-        """Actualizar el estado de una publicaciÃ³n propia."""
+        """Actualizar el estado de una publicación propia."""
         try:
             exchange = await self.service.update_status(
                 exchange_id, owner_id, new_status
@@ -85,13 +88,13 @@ class ExchangeController:
         if exchange is None:
             raise HTTPException(
                 status_code=status.HTTP_404_NOT_FOUND,
-                detail="PublicaciÃ³n no encontrada",
+                detail="Publicación no encontrada",
             )
 
         return ExchangeResponse(**exchange)
 
     async def update(self, exchange_id: str, owner_id: str, data):
-        """Editar una publicaciÃ³n perteneciente al usuario autenticado."""
+        """Editar una publicación perteneciente al usuario autenticado."""
         try:
             exchange = await self.service.update(exchange_id, owner_id, data)
         except ValueError as exc:
@@ -99,6 +102,7 @@ class ExchangeController:
             is_conflict = (
                 "No se puede editar una publicación" in message
                 or "cambió de estado durante la edición" in message
+                or "fue modificada" in message
             )
 
             raise HTTPException(
@@ -113,7 +117,7 @@ class ExchangeController:
         if exchange is None:
             raise HTTPException(
                 status_code=status.HTTP_404_NOT_FOUND,
-                detail="PublicaciÃ³n no encontrada",
+                detail="Publicación no encontrada",
             )
 
         return ExchangeResponse(**exchange)

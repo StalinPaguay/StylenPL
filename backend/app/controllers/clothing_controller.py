@@ -1,4 +1,4 @@
-﻿"""Controlador del armario virtual."""
+"""Controlador del armario virtual."""
 
 from fastapi import HTTPException, status
 
@@ -36,7 +36,19 @@ class ClothingController:
 
     async def delete(self, clothing_id: str, owner_id: str) -> None:
         """Eliminar una prenda del usuario."""
-        deleted = await self.service.delete(clothing_id, owner_id)
+        try:
+            deleted = await self.service.delete(clothing_id, owner_id)
+        except ValueError as exc:
+            message = str(exc)
+            if (
+                "Retira la publicacion" in message
+                or "vinculada a una operacion" in message
+            ):
+                raise HTTPException(
+                    status_code=409,
+                    detail=message,
+                ) from exc
+            raise
 
         if not deleted:
             raise HTTPException(
@@ -52,11 +64,23 @@ class ClothingController:
     ) -> ClothingResponse:
         """Actualizar una prenda del usuario autenticado."""
         try:
-            clothing = await self.service.update(
-                clothing_id,
-                owner_id,
-                data,
-            )
+            try:
+                clothing = await self.service.update(
+                    clothing_id,
+                    owner_id,
+                    data,
+                )
+            except ValueError as exc:
+                message = str(exc)
+                if (
+                    "Retira la publicacion" in message
+                    or "vinculada a una operacion" in message
+                ):
+                    raise HTTPException(
+                        status_code=409,
+                        detail=message,
+                    ) from exc
+                raise
         except ValueError as error:
             raise HTTPException(
                 status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,

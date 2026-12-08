@@ -1,4 +1,4 @@
-﻿"""Rutas HTTP de autenticación."""
+"""Rutas HTTP de autenticación."""
 
 from fastapi import APIRouter, Depends, HTTPException, status
 
@@ -7,6 +7,8 @@ from backend.app.core.dependencies import get_current_user_id
 from backend.app.repositories.user_repository import UserRepository
 from backend.app.services.user_service import UserService
 from backend.app.schemas.user import UserCreate, UserLogin, UserResponse, UserProfileUpdate, UserPasswordChange
+
+from backend.app.schemas.user import UserRole
 
 router = APIRouter(prefix="/auth", tags=["Autenticación"])
 
@@ -42,6 +44,7 @@ async def get_my_profile(user_id: str = Depends(get_current_user_id)):
         "name": user["name"],
         "email": user["email"],
         "is_active": user["is_active"],
+        "role": user.get("role", UserRole.USER.value),
     }
 
 @router.patch("/me", response_model=UserResponse)

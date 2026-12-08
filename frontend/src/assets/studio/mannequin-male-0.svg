@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg"
+     width="360"
+     height="640"
+     viewBox="0 0 360 640"
+     role="img"
+     aria-labelledby="title description"
+     data-angle="0">
+
+  <title id="title">Maniqui Masculino - Frontal</title>
+
+  <desc id="description">
+    Modelo vectorial para visualizar combinaciones
+    de prendas. No representa medidas reales.
+  </desc>
+
+  <defs>
+    <linearGradient id="surface"
+                    x1="0%" y1="0%"
+                    x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#B8C5BD"/>
+      <stop offset="48%" stop-color="#E0E6E1"/>
+      <stop offset="100%" stop-color="#BCC9C1"/>
+    </linearGradient>
+  </defs>
+
+  <g id="mannequin"
+     fill="url(#surface)"
+     stroke="#87998E"
+     stroke-width="2"
+     stroke-linejoin="round">
+
+    <path id="neck"
+          d="M164 106 H196 V127 H164 Z"/>
+
+    <path id="body" d="M164 122 Q140 130 121 134 Q105 138 100 157 L76 252 L59 340 Q58 355 69 357 Q80 357 85 342 L109 260 L132 193 L137 282 L130 330 Q128 352 135 390 L145 480 L145 577 L130 593 Q125 605 141 605 H168 L173 481 L180 366 L187 481 L192 605 H219 Q235 605 230 593 L215 577 L215 480 L225 390 Q232 352 230 330 L223 282 L228 193 L251 260 L275 342 Q280 357 291 357 Q302 355 301 340 L284 252 L260 157 Q255 138 239 134 Q220 130 196 122 Z"/>
+
+    <ellipse cx="180" cy="67" rx="36" ry="45"/>
+
+    
+  </g>
+</svg>

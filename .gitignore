@@ -1,4 +1,4 @@
-﻿# ==========================================
+# ==========================================
 # PYTHON
 # ==========================================
 __pycache__/
@@ -72,3 +72,11 @@ logs/
 .DS_Store
 Thumbs.db
 Desktop.ini
+
+# Local demonstration data
+/scripts/demo/
+
+# Local development and temporary files
+/inspeccion_paso_*.txt
+*.pyc
+*.bak

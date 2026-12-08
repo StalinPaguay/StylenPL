@@ -1,4 +1,4 @@
-﻿import { useEffect, useState } from 'react'
+import { useEffect, useState } from 'react'
 import ExchangeForm from '../components/ExchangeForm'
 import ExchangeList from '../components/ExchangeList'
 import ExchangeCatalog from '../components/ExchangeCatalog'
@@ -189,7 +189,7 @@ export default function ExchangePage({ token, onBack }) {
         <div className="wardrobe-brand">
           <span className="wardrobe-brand-symbol">✳</span>
           <div>
-            <strong>StyleInPL</strong>
+            <strong>StylenPL</strong>
             <small>ARMARIO VIRTUAL · MODA CIRCULAR</small>
           </div>
         </div>

@@ -1,10 +1,21 @@
-﻿"""Esquemas de validación para usuarios."""
+"""Esquemas de validación para usuarios."""
+
+from enum import Enum
 
 from pydantic import BaseModel, ConfigDict, EmailStr, Field
 
 
+class UserRole(str, Enum):
+    """Roles autorizados dentro de StylenPL."""
+
+    USER = "user"
+    ADMIN = "admin"
+
+
 class UserCreate(BaseModel):
     """Datos necesarios para registrar un usuario."""
+
+    model_config = ConfigDict(extra="forbid")
 
     name: str = Field(min_length=2, max_length=100)
     email: EmailStr
@@ -20,6 +31,7 @@ class UserResponse(BaseModel):
     name: str
     email: EmailStr
     is_active: bool = True
+    role: UserRole = UserRole.USER
 
 
 class UserLogin(BaseModel):
@@ -30,6 +42,8 @@ class UserLogin(BaseModel):
 
 class UserProfileUpdate(BaseModel):
     """Datos permitidos para actualizar el perfil."""
+
+    model_config = ConfigDict(extra="forbid")
     name: str = Field(min_length=2, max_length=100)
 
 class UserPasswordChange(BaseModel):

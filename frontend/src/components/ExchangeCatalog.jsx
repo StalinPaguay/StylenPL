@@ -1,5 +1,6 @@
-﻿import { useMemo, useState } from 'react'
+import { useMemo, useState } from 'react'
 import ExchangeRequestForm from './ExchangeRequestForm'
+import ClothingImage from './ClothingImage'
 
 function getExchangeStatusLabel(status) {
   const labels = {
@@ -53,7 +54,7 @@ export default function ExchangeCatalog({ exchanges,
       <input
         id="exchange-search"
         type="search"
-        placeholder="Buscar por tÃ­tulo o descripciÃ³n"
+        placeholder="Buscar por título o descripción"
         value={search}
         onChange={(event) => setSearch(event.target.value)}
       />
@@ -64,9 +65,9 @@ export default function ExchangeCatalog({ exchanges,
         value={sort}
         onChange={(event) => setSort(event.target.value)}
       >
-        <option value="recientes">MÃ¡s recientes</option>
-        <option value="antiguos">MÃ¡s antiguos</option>
-        <option value="titulo">TÃ­tulo A-Z</option>
+        <option value="recientes">Más recientes</option>
+        <option value="antiguos">Más antiguos</option>
+        <option value="titulo">Título A-Z</option>
       </select>
 
       <button
@@ -84,9 +85,21 @@ export default function ExchangeCatalog({ exchanges,
       {filteredExchanges.length === 0 ? (
         <p>No se encontraron intercambios.</p>
       ) : (
-        <ul>
+        <ul className="exchange-photo-grid">
           {filteredExchanges.map((exchange) => (
-            <li key={exchange.id}>
+            <li key={exchange.id} className="exchange-photo-card">
+              <ClothingImage
+                image={exchange.image_data}
+                name={exchange.title}
+                category={exchange.clothing_category}
+              />
+
+              <div className="exchange-photo-details">
+                {exchange.clothing_category && (
+                  <span className="clothing-category-label">
+                    {exchange.clothing_category}
+                  </span>
+                )}
               <strong>{exchange.title}
 <span
   className={`inline-flex rounded-full px-3 py-1 text-xs font-semibold ${
@@ -143,6 +156,7 @@ export default function ExchangeCatalog({ exchanges,
                   )}
                 </>
               )}
+              </div>
             </li>
           ))}
         </ul>

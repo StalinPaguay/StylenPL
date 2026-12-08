@@ -1,4 +1,4 @@
-﻿const TOKEN_KEY = 'stylenpl_token'
+const TOKEN_KEY = 'stylenpl_token'
 
 export const sessionService = {
   getToken() {
@@ -34,5 +34,17 @@ export const sessionService = {
 
   clearToken() {
     sessionStorage.removeItem(TOKEN_KEY)
+  },
+
+  clearTokenIfMatches(token) {
+    if (
+      !token ||
+      sessionStorage.getItem(TOKEN_KEY) !== token
+    ) {
+      return false
+    }
+
+    sessionStorage.removeItem(TOKEN_KEY)
+    return true
   },
 }

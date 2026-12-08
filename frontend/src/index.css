@@ -18,3 +18,131 @@ body {
   min-width: 320px;
   min-height: 100vh;
 }
+
+/* ========================================
+   IDENTIDAD VISUAL GLOBAL - STYLENPL
+   ======================================== */
+
+:root {
+  --brand-primary: #344f40;
+  --brand-dark: #263a32;
+  --brand-light: #e7eee5;
+  --brand-accent: #587364;
+  --surface-main: #f7f8f4;
+  --surface-card: #ffffff;
+  --text-primary: #293d34;
+  --text-secondary: #647369;
+  --border-color: #dce5da;
+  --color-danger: #b91c1c;
+
+  color: var(--text-primary);
+  background: var(--surface-main);
+  accent-color: var(--brand-primary);
+}
+
+body {
+  background: var(--surface-main);
+  color: var(--text-primary);
+}
+
+#root {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+button {
+  background-color: var(--brand-primary);
+  border-radius: 10px;
+  font-family: inherit;
+}
+
+button:hover:not(:disabled) {
+  background-color: var(--brand-dark);
+}
+
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+input,
+select,
+textarea {
+  max-width: 100%;
+  border-color: var(--border-color);
+  border-radius: 10px;
+  font-family: inherit;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  border-color: var(--brand-accent);
+}
+
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+button:focus-visible,
+a:focus-visible {
+  outline: 3px solid #819488;
+  outline-offset: 3px;
+}
+
+.password-toggle input[type="checkbox"] {
+  accent-color: var(--brand-primary);
+}
+
+.auth-navigation {
+  border-color: var(--brand-primary);
+  background: transparent;
+  color: var(--brand-primary);
+}
+
+.auth-navigation:hover:not(:disabled) {
+  background: var(--brand-light);
+  color: var(--brand-dark);
+}
+
+.exchange-status select {
+  border-color: var(--border-color);
+}
+
+.app-footer {
+  margin-top: auto;
+}
+
+::selection {
+  background: #d3e1d4;
+  color: #263a32;
+}
+
+@media (max-width: 600px) {
+  .app-navigation-links {
+    flex-wrap: wrap;
+  }
+
+  input,
+  select,
+  textarea {
+    font-size: 16px;
+  }
+
+  .wardrobe-list-card ul,
+  .exchange-panel ul,
+  .exchange-catalog-panel ul {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+

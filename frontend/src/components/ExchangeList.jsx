@@ -1,5 +1,6 @@
-﻿import { useState } from 'react'
+import { useState } from 'react'
 import FeedbackMessage from './FeedbackMessage'
+import ClothingImage from './ClothingImage'
 import { exchangeService } from '../services/exchangeService'
 
 export default function ExchangeList({
@@ -41,7 +42,7 @@ export default function ExchangeList({
     }
   }
   async function handleDelete(exchangeId) {
-    if (!window.confirm('Â¿Deseas eliminar esta publicaciÃ³n?')) return
+    if (!window.confirm('¿Deseas eliminar esta publicación?')) return
 
     setError('')
     setSuccess('')
@@ -76,9 +77,21 @@ export default function ExchangeList({
       {exchanges.length === 0 ? (
         <p>No tienes intercambios publicados.</p>
       ) : (
-        <ul>
+        <ul className="exchange-photo-grid">
           {exchanges.map((exchange) => (
-            <li key={exchange.id}>
+            <li key={exchange.id} className="exchange-photo-card">
+              <ClothingImage
+                image={exchange.image_data}
+                name={exchange.title}
+                category={exchange.clothing_category}
+              />
+
+              <div className="exchange-photo-details">
+                {exchange.clothing_category && (
+                  <span className="clothing-category-label">
+                    {exchange.clothing_category}
+                  </span>
+                )}
               <button
                 type="button"
                 disabled={busyId !== null || exchange.status !== 'disponible'}
@@ -127,8 +140,9 @@ export default function ExchangeList({
               >
                 {busyId === exchange.id
                   ? 'Procesando...'
-                  : 'Eliminar publicaciÃ³n'}
+                  : 'Eliminar publicación'}
               </button>
+              </div>
             </li>
           ))}
         </ul>

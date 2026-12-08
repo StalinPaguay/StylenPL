@@ -1,4 +1,5 @@
-﻿import { useState } from 'react'
+import { useState } from 'react'
+import ClothingImagePicker from './ClothingImagePicker'
 import { clothingService } from '../services/clothingService'
 
 const initialForm = {
@@ -7,6 +8,7 @@ const initialForm = {
   color: '',
   size: '',
   description: '',
+  image_data: null,
 }
 
 export default function ClothingForm(props) {
@@ -16,12 +18,14 @@ export default function ClothingForm(props) {
 }
 
 function ClothingFormFields({ token, onCreated, editingClothing, onUpdated, onCancelEdit }) {
-  const [form, setForm] = useState(() => editingClothing ? { name: editingClothing.name, category: editingClothing.category, color: editingClothing.color, size: editingClothing.size, description: editingClothing.description ?? "" } : { ...initialForm })
+  const [form, setForm] = useState(() => editingClothing ? { name: editingClothing.name, category: editingClothing.category, color: editingClothing.color, size: editingClothing.size, description: editingClothing.description ?? "", image_data: editingClothing.image_data ?? null } : { ...initialForm })
   const [error, setError] = useState('')
   const [loading, setLoading] = useState(false)
+  const [imageProcessing, setImageProcessing] = useState(false)
 
   async function handleSubmit(event) {
     event.preventDefault()
+    if (loading || imageProcessing) return
     setError('')
     setLoading(true)
 
@@ -42,10 +46,11 @@ function ClothingFormFields({ token, onCreated, editingClothing, onUpdated, onCa
   }
 
   function handleChange(event) {
-    setForm({
-      ...form,
-      [event.target.name]: event.target.value,
-    })
+    const { name, value } = event.target
+    setForm((current) => ({
+      ...current,
+      [name]: value,
+    }))
   }
 
   return (
@@ -75,15 +80,27 @@ function ClothingFormFields({ token, onCreated, editingClothing, onUpdated, onCa
       <label htmlFor="description">Descripción</label>
       <textarea id="description" name="description" value={form.description} onChange={handleChange} />
 
+      <ClothingImagePicker
+        value={form.image_data}
+        disabled={loading}
+        onProcessingChange={setImageProcessing}
+        onChange={(imageData) => {
+          setForm((current) => ({
+            ...current,
+            image_data: imageData,
+          }))
+        }}
+      />
+
       {error && <p role="alert">{error}</p>}
 
-      <button type="submit" disabled={loading}>
+      <button type="submit" disabled={loading || imageProcessing}>
         {loading ? 'Guardando...' : editingClothing ? 'Guardar cambios' : 'Guardar prenda'}
       </button>
       {editingClothing && (
         <button
           type="button"
-          disabled={loading}
+          disabled={loading || imageProcessing}
           onClick={onCancelEdit}
         >
           Cancelar edición

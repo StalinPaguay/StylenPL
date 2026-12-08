@@ -1,4 +1,4 @@
-﻿import { useState } from 'react'
+import { useState } from 'react'
 import { authService } from '../services/authService'
 
 export default function RegisterPage({ onBack }) {
@@ -78,7 +78,7 @@ export default function RegisterPage({ onBack }) {
         <div className="login-panel-inner">
           <div className="login-brand">
             <span className="login-brand-icon">✳</span>
-            <span>StyleInPL</span>
+            <span>StylenPL</span>
           </div>
 
           <div className="login-heading register-heading">
