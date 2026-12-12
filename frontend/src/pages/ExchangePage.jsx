@@ -8,7 +8,7 @@ import { exchangeService } from '../services/exchangeService'
 import { exchangeRequestService } from '../services/exchangeRequestService'
 import ExchangeRequestList from '../components/ExchangeRequestList'
 
-export default function ExchangePage({ token, onBack }) {
+export default function ExchangePage({ token, onBack, onRate }) {
   const [clothes, setClothes] = useState([])
   const [exchanges, setExchanges] = useState([])
   const [myExchanges, setMyExchanges] = useState([])
@@ -183,6 +183,53 @@ export default function ExchangePage({ token, onBack }) {
     }
   }
 
+  const commercialStats = {
+    available: myExchanges.filter(
+      (item) => item.status === 'disponible'
+    ).length,
+    forSale: myExchanges.filter(
+      (item) =>
+        item.status === 'disponible' &&
+        ['venta', 'ambos'].includes(item.mode)
+    ).length,
+    forExchange: myExchanges.filter(
+      (item) =>
+        item.status === 'disponible' &&
+        ['intercambio', 'ambos'].includes(
+          item.mode || 'intercambio'
+        )
+    ).length,
+    sold: myExchanges.filter(
+      (item) => item.status === 'vendido'
+    ).length,
+    exchanged: myExchanges.filter(
+      (item) => item.status === 'intercambiado'
+    ).length,
+  }
+
+  const commercialIndicators = [
+    {
+      label: 'Publicaciones disponibles',
+      value: commercialStats.available,
+    },
+    {
+      label: 'Disponibles para venta',
+      value: commercialStats.forSale,
+    },
+    {
+      label: 'Disponibles para intercambio',
+      value: commercialStats.forExchange,
+    },
+    {
+      label: 'Prendas vendidas',
+      value: commercialStats.sold,
+    },
+    {
+      label: 'Intercambios completados',
+      value: commercialStats.exchanged,
+    },
+  ]
+
   return (
     <main className="exchange-dashboard">
       <header className="exchange-dashboard-header">
@@ -200,8 +247,8 @@ export default function ExchangePage({ token, onBack }) {
 
       <section className="exchange-hero">
         <div>
-          <span className="wardrobe-eyebrow">COMUNIDAD STYLEINPL</span>
-          <h1>Renueva tu estilo. Intercambia.</h1>
+          <span className="wardrobe-eyebrow">COMUNIDAD STYLENPL</span>
+          <h1>Publica, vende e intercambia.</h1>
           <p>
             Dale una segunda vida a tus prendas y descubre nuevas
             posibilidades para tu armario.
@@ -212,8 +259,8 @@ export default function ExchangePage({ token, onBack }) {
 
       <div className="exchange-toolbar">
         <div>
-          <h2>Panel de intercambios</h2>
-          <p>Publica, administra y explora prendas disponibles.</p>
+          <h2>Panel de publicaciones comerciales</h2>
+          <p>Administra tus ventas, intercambios y publicaciones.</p>
         </div>
         <button type="button" onClick={handleRefresh} disabled={loading}>
           {loading ? 'Actualizando...' : '↻ Actualizar catálogo'}
@@ -232,13 +279,45 @@ export default function ExchangePage({ token, onBack }) {
             />
           </div>
 
+
+          <section
+            aria-label="Mis indicadores comerciales"
+            className="mb-6"
+          >
+            <h2 className="mb-3 text-xl font-bold text-emerald-900">
+              Mi actividad comercial
+            </h2>
+
+            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-5">
+              {commercialIndicators.map((indicator) => (
+                <article
+                  key={indicator.label}
+                  className="rounded-2xl border border-emerald-100 bg-white p-4 shadow-sm"
+                >
+                  <strong className="block text-3xl font-bold text-emerald-800">
+                    {indicator.value}
+                  </strong>
+
+                  <span className="mt-2 block text-sm text-slate-600">
+                    {indicator.label}
+                  </span>
+                </article>
+              ))}
+            </div>
+
+            <p className="mt-3 text-sm text-slate-600">
+              Las publicaciones con ambas modalidades se incluyen
+              en los indicadores de venta e intercambio.
+            </p>
+          </section>
+
           <div className="exchange-management-grid">
             <section className="exchange-panel" id="exchange-editor">
               <div className="exchange-panel-heading">
                 <span>01</span>
                 <div>
                   <h2>Publicar una prenda</h2>
-                  <p>Comparte una prenda de tu armario.</p>
+                  <p>Elige una prenda y su modalidad comercial.</p>
                 </div>
               </div>
               <ExchangeForm
@@ -252,12 +331,12 @@ export default function ExchangePage({ token, onBack }) {
               />
             </section>
 
-            <section className="exchange-panel" id="exchange-editor">
+            <section className="exchange-panel" id="exchange-publications">
               <div className="exchange-panel-heading">
                 <span>02</span>
                 <div>
                   <h2>Mis publicaciones</h2>
-                  <p>Gestiona los estados de tus intercambios.</p>
+                  <p>Administra tus publicaciones, precios y estados.</p>
                 </div>
               </div>
               <ExchangeList
@@ -271,6 +350,7 @@ export default function ExchangePage({ token, onBack }) {
           </div>
 
           <ExchangeRequestList
+            onRate={onRate}
             refreshing={refreshingRequests}
             onRefresh={handleRefreshRequests}
             exchanges={[...exchanges, ...myExchanges]}
@@ -285,7 +365,7 @@ export default function ExchangePage({ token, onBack }) {
               <span>03</span>
               <div>
                 <h2>Explorar el catálogo</h2>
-                <p>Encuentra prendas disponibles en la comunidad.</p>
+                <p>Encuentra prendas disponibles para intercambio.</p>
               </div>
             </div>
             {requestSuccess && (

@@ -1,0 +1,81 @@
+
+.commercial-exchange-dialog {
+  width: min(560px, calc(100% - 32px));
+  max-height: 85dvh;
+  overflow: auto;
+  margin: auto;
+  padding: clamp(16px, 4vw, 28px);
+  border: 1px solid #d8e3dc;
+  border-radius: 20px;
+  background: #fff;
+  color: #173c2d;
+  box-shadow: 0 24px 80px #10291c33;
+}
+
+.commercial-exchange-dialog::backdrop {
+  background: #10291c99;
+}
+
+.commercial-exchange-dialog header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.commercial-exchange-dialog h2 {
+  font-size: 1.35rem;
+  font-weight: 700;
+}
+
+.commercial-exchange-dialog form {
+  display: grid;
+  gap: 12px;
+}
+
+.commercial-exchange-dialog textarea {
+  width: 100%;
+  min-height: 120px;
+  padding: 12px;
+  border: 1px solid #a5b9ac;
+  border-radius: 10px;
+  resize: vertical;
+  color: #173c2d;
+  background: #fff;
+}
+
+.commercial-exchange-dialog button {
+  min-height: 44px;
+  padding: 10px 16px;
+  border-radius: 10px;
+  background: #174b35;
+  color: #fff;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.commercial-exchange-dialog button:disabled {
+  opacity: .55;
+  cursor: not-allowed;
+}
+
+.commercial-exchange-dialog :focus-visible {
+  outline: 3px solid #367a56;
+  outline-offset: 3px;
+}
+
+.commercial-exchange-dialog [role="alert"] {
+  color: #982b2b;
+}
+
+@media (max-width: 480px) {
+  .commercial-exchange-dialog {
+    border-radius: 14px;
+  }
+
+  .commercial-exchange-dialog button {
+    width: 100%;
+  }
+}

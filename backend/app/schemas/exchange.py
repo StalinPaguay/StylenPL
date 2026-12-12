@@ -45,7 +45,10 @@ class ExchangeResponse(ExchangeCreate):
     currency: Literal["USD"] = "USD"
 
     image_data: str | None = None
+    image_side: str | None = None
+    image_back: str | None = None
     clothing_category: str | None = None
+    clothing_subcategory: str | None = None
     clothing_size: str | None = None
     clothing_color: str | None = None
 

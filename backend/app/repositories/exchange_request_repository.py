@@ -1,4 +1,4 @@
-﻿"""Persistencia de solicitudes de intercambio."""
+"""Persistencia de solicitudes de intercambio."""
 
 from bson import ObjectId
 
@@ -74,6 +74,22 @@ class ExchangeRequestRepository:
         await self.collection.create_index(
             [("owner_id", 1), ("created_at", -1)]
         )
+
+    async def find_for_notification(
+        self, exchange_id, status, session
+    ):
+        if status not in {"pendiente", "aceptada"}:
+            raise ValueError("Estado de solicitud invalido")
+
+        cursor = self.collection.find(
+            {
+                "exchange_id": exchange_id,
+                "status": status,
+            },
+            session=session,
+        )
+
+        return await cursor.to_list(length=None)
 
     async def reject_other_pending(self, exchange_id: str, accepted_request_id: str, session=None):
         """Rechazar otras solicitudes pendientes de la misma publicación."""

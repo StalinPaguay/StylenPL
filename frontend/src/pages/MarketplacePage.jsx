@@ -52,7 +52,6 @@ export default function MarketplacePage({
   onAddToCart,
   onExchange,
   onToggleFavorite,
-  onTryOn,
 }) {
   const [filters, setFilters] = useState({
     ...INITIAL_FILTERS,
@@ -276,7 +275,6 @@ export default function MarketplacePage({
       onAddToCart,
       onExchange,
       onToggleFavorite: favoriteAction(publication),
-      onTryOn,
     };
   }
 

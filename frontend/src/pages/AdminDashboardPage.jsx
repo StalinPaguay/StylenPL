@@ -237,6 +237,12 @@ export default function AdminDashboardPage({
               value={stats.completed_exchanges}
               icon={"\u{1F91D}"}
             />
+
+            <StatCard
+              label="Publicaciones vendidas"
+              value={stats.sold_exchanges}
+              icon={"\u{1F6CD}"}
+            />
           </section>
 
           <div className="admin-charts-grid">
@@ -257,6 +263,11 @@ export default function AdminDashboardPage({
                 {
                   label: "Intercambiadas",
                   value: stats.completed_exchanges,
+                  color: "admin-color-dark",
+                },
+                {
+                  label: "Vendidas",
+                  value: stats.sold_exchanges,
                   color: "admin-color-dark",
                 },
               ]}

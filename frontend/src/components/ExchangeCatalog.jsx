@@ -31,7 +31,11 @@ export default function ExchangeCatalog({ exchanges,
       const text = `${exchange.title} ${exchange.description || ''}`.toLowerCase()
       const matchesSearch = text.includes(search.trim().toLowerCase())
 
-      return matchesSearch
+      return matchesSearch &&
+        exchange.status === 'disponible' &&
+        ['intercambio', 'ambos'].includes(
+          exchange.mode || 'intercambio'
+        )
     })
 
     return [...results].sort((a, b) => {

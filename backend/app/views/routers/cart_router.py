@@ -23,7 +23,9 @@ controller = CartController()
 
 
 def authenticated_user_id(current_user):
-    if isinstance(current_user, dict):
+    if isinstance(current_user, str):
+        user_id = current_user
+    elif isinstance(current_user, dict):
         user_id = current_user.get("id")
     else:
         user_id = getattr(current_user, "id", None)

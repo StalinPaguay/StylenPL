@@ -1,0 +1,121 @@
+/* StylenPL - Commercial rating integration */
+
+.rating-order-entry {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  gap: 12px;
+}
+
+.rating-order-entry > :first-child {
+  flex: 1;
+}
+
+.rating-commercial-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 12px 18px;
+  margin-top: 8px;
+  border: 1px solid #174b35;
+  border-radius: 12px;
+  background: #edf6ef;
+  color: #174b35;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 150ms ease;
+}
+
+.rating-commercial-button:hover:not(:disabled) {
+  background: #dceee0;
+}
+
+.rating-commercial-button:disabled,
+.rating-dialog-close:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.rating-commercial-button:focus-visible,
+.rating-dialog-close:focus-visible {
+  outline: 3px solid #287c54;
+  outline-offset: 3px;
+}
+
+.rating-commercial-dialog {
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  width: min(680px, calc(100% - 28px));
+  max-width: calc(100% - 28px);
+  max-height: 90vh;
+  max-height: 90dvh;
+  padding: 18px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  border: 1px solid #dce6df;
+  border-radius: 22px;
+  background: #f5f8f5;
+  color: #20332a;
+  box-shadow: 0 24px 80px #10291d40;
+  box-sizing: border-box;
+}
+
+.rating-commercial-dialog::backdrop {
+  background: rgba(13, 35, 24, 0.68);
+}
+
+.rating-commercial-dialog .rating-form {
+  max-width: none;
+}
+
+.rating-dialog-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 0 2px 14px;
+  color: #174b35;
+}
+
+.rating-dialog-close {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+  border: 1px solid #c3d5c8;
+  border-radius: 12px;
+  background: white;
+  color: #174b35;
+  font: inherit;
+  cursor: pointer;
+}
+
+@media (max-width: 600px) {
+  .rating-commercial-dialog {
+    padding: 10px;
+    border-radius: 15px;
+  }
+
+  .rating-commercial-button {
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rating-commercial-button {
+    transition: none;
+  }
+}
+
+@media (forced-colors: active) {
+  .rating-commercial-button,
+  .rating-commercial-dialog,
+  .rating-dialog-close {
+    border: 1px solid CanvasText;
+  }
+}

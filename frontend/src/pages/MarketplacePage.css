@@ -472,11 +472,6 @@
   color: #284d91;
 }
 
-.marketplace-studio-button {
-  border: 1px solid #d8c8ed;
-  background: #f5effc;
-  color: #65429a;
-}
 
 .marketplace-details-button {
   border: 1px solid var(--mp-border);

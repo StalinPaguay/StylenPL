@@ -6,6 +6,10 @@ from typing import Literal
 from pydantic import BaseModel, ConfigDict, Field
 
 from backend.app.schemas.user import UserRole
+from backend.app.schemas.commerce import (
+    PublicationMode,
+    ClothingCondition,
+)
 
 
 class AdminUserResponse(BaseModel):
@@ -40,6 +44,7 @@ class AdminDashboardResponse(BaseModel):
     available_exchanges: int = Field(ge=0)
     reserved_exchanges: int = Field(ge=0)
     completed_exchanges: int = Field(ge=0)
+    sold_exchanges: int = Field(ge=0)
     total_requests: int = Field(ge=0)
     pending_requests: int = Field(ge=0)
     accepted_requests: int = Field(ge=0)
@@ -72,7 +77,16 @@ class AdminExchangeResponse(BaseModel):
         "disponible",
         "reservado",
         "intercambiado",
+        "vendido",
     ]
+    mode: PublicationMode = "intercambio"
+    price_cents: int | None = Field(
+        default=None,
+        ge=1,
+        le=1000000,
+    )
+    condition: ClothingCondition = "bueno"
+    currency: Literal["USD"] = "USD"
     created_at: datetime
 
 

@@ -1,0 +1,97 @@
+/* StylenPL - Public seller reputation */
+
+.seller-reputation {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+  padding: 11px;
+  border: 1px solid #dce7df;
+  border-radius: 10px;
+  background: #f4f8f5;
+  color: #385344;
+  font-size: .8rem;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.seller-reputation-label {
+  font-size: .72rem;
+  font-weight: 700;
+  color: #174b35;
+}
+
+.seller-reputation-summary {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.seller-reputation-stars {
+  display: inline-flex;
+  gap: 2px;
+  color: #946000;
+  font-size: 1.15rem;
+  line-height: 1.2;
+}
+
+.seller-reputation-star {
+  position: relative;
+  display: inline-block;
+}
+
+.seller-reputation-star-fill {
+  position: absolute;
+  inset: 0 auto 0 0;
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.seller-reputation-summary strong {
+  color: #174b35;
+  font-weight: 800;
+}
+
+.seller-reputation small {
+  color: #52695a;
+  font-size: .72rem;
+}
+
+.seller-reputation-new {
+  font-weight: 650;
+}
+
+.seller-reputation-retry {
+  align-self: flex-start;
+  min-height: 44px;
+  padding: 6px 12px;
+  border: 1px solid #b8d0bf;
+  border-radius: 8px;
+  background: white;
+  color: #174b35;
+  font: inherit;
+  cursor: pointer;
+}
+
+.seller-reputation-retry:focus-visible {
+  outline: 3px solid #287c54;
+  outline-offset: 3px;
+}
+
+@media (max-width: 480px) {
+  .seller-reputation {
+    padding: 9px;
+  }
+}
+
+@media (forced-colors: active) {
+  .seller-reputation,
+  .seller-reputation-retry {
+    border: 1px solid CanvasText;
+  }
+
+  .seller-reputation-stars {
+    color: CanvasText;
+  }
+}

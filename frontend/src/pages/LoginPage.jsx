@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { authService } from '../services/authService'
 
-export default function LoginPage({ onLogin, sessionMessage = '' }) {
+export default function LoginPage({ onLogin, onRegister, sessionMessage = '' }) {
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
   const [error, setError] = useState('')
@@ -103,6 +103,18 @@ export default function LoginPage({ onLogin, sessionMessage = '' }) {
               {loading ? 'Ingresando...' : 'Entrar a mi armario →'}
             </button>
           </form>
+
+
+          <div className="login-register-section">
+            <span>?No tienes cuenta?</span>
+            <button
+              type="button"
+              className="login-register-link"
+              onClick={onRegister}
+            >
+              Reg?strate gratis
+            </button>
+          </div>
 
           <p className="login-footer-note">
             Dale una segunda vida a tus prendas.

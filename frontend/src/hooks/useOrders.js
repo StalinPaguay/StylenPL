@@ -993,15 +993,18 @@ export default function useOrders({
                       context.userId
                     )
                   ) {
-                    throw new Error(
-                      'Pedido actualizado no verificable.'
-                    );
+                    patchState(context, {
+                      selectedOrder: null,
+                      detailLoading: false,
+                      detailError:
+                        'Pedido actualizado no verificable.',
+                    });
+                  } else {
+                    patchState(context, {
+                      selectedOrder: latest,
+                      detailLoading: false,
+                    });
                   }
-
-                  patchState(context, {
-                    selectedOrder: latest,
-                    detailLoading: false,
-                  });
                 }
 
               } catch (error) {

@@ -1,0 +1,384 @@
+/* StylenPL - Administrative rating moderation */
+
+.admin-ratings {
+  --ar-green: #174b35;
+  --ar-border: #dce6df;
+  --ar-muted: #52665a;
+
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: clamp(16px, 3vw, 36px);
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  color: #20332a;
+}
+
+.admin-ratings *,
+.admin-ratings *::before,
+.admin-ratings *::after {
+  box-sizing: border-box;
+}
+
+.admin-ratings h1,
+.admin-ratings h2,
+.admin-ratings p {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.admin-ratings h1 {
+  font-size: clamp(1.6rem, 4vw, 2.5rem);
+  color: var(--ar-green);
+  font-weight: 800;
+}
+
+.admin-ratings h2 {
+  font-size: 1.15rem;
+  font-weight: 750;
+  color: var(--ar-green);
+}
+
+.admin-ratings p {
+  line-height: 1.65;
+}
+
+.ar-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 20px;
+  padding: clamp(20px, 4vw, 36px);
+  border: 1px solid var(--ar-border);
+  border-radius: 22px;
+  background: #edf5ef;
+}
+
+.ar-header > div:first-child {
+  flex: 1 1 300px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.ar-eyebrow {
+  font-size: .73rem;
+  font-weight: 800;
+  letter-spacing: .12em;
+  color: var(--ar-green);
+}
+
+.ar-actions,
+.ar-pagination {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.admin-ratings button {
+  min-height: 44px;
+  padding: 10px 16px;
+  border: 1px solid #adc7b5;
+  border-radius: 10px;
+  background: white;
+  color: var(--ar-green);
+  font: inherit;
+  font-size: .88rem;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+.admin-ratings button:hover:not(:disabled) {
+  background: #e6f1e9;
+}
+
+.admin-ratings button:disabled {
+  opacity: .55;
+  cursor: not-allowed;
+}
+
+.admin-ratings :focus-visible {
+  outline: 3px solid #287c54;
+  outline-offset: 3px;
+}
+
+.admin-ratings .ar-primary {
+  background: var(--ar-green);
+  color: white;
+}
+
+.admin-ratings .ar-primary:hover:not(:disabled) {
+  background: #103b29;
+}
+
+.ar-summary {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.ar-summary > div,
+.ar-panel {
+  min-width: 0;
+  padding: 22px;
+  border: 1px solid var(--ar-border);
+  border-radius: 16px;
+  background: white;
+}
+
+.ar-summary > div {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.ar-summary span {
+  font-size: .85rem;
+  color: var(--ar-muted);
+}
+
+.ar-summary strong {
+  color: var(--ar-green);
+  font-size: clamp(1.2rem, 3vw, 1.8rem);
+}
+
+.ar-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.ar-filters {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.ar-filters label,
+.ar-dialog label {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: .9rem;
+  font-weight: 650;
+}
+
+.ar-filters select,
+.ar-dialog textarea {
+  width: 100%;
+  min-height: 44px;
+  padding: 11px;
+  border: 1px solid #a8bfb0;
+  border-radius: 9px;
+  background: white;
+  color: #20332a;
+  font: inherit;
+}
+
+.ar-table-wrapper {
+  width: 100%;
+  overflow-x: auto;
+  border: 1px solid var(--ar-border);
+  border-radius: 12px;
+}
+
+.ar-table {
+  width: 100%;
+  min-width: 1000px;
+  border-collapse: collapse;
+  font-size: .85rem;
+  text-align: left;
+}
+
+.ar-table th {
+  padding: 14px;
+  background: #edf5ef;
+  color: var(--ar-green);
+  font-weight: 750;
+}
+
+.ar-table td {
+  padding: 14px;
+  border-bottom: 1px solid var(--ar-border);
+  vertical-align: top;
+  line-height: 1.55;
+}
+
+.ar-table tr:last-child td {
+  border-bottom: 0;
+}
+
+.ar-table tbody tr:hover {
+  background: #f7faf8;
+}
+
+.ar-table td > span,
+.ar-table td > small,
+.ar-table td > strong {
+  display: block;
+}
+
+.ar-stars {
+  color: #946000;
+  white-space: nowrap;
+  font-size: 1rem;
+}
+
+.ar-id {
+  max-width: 190px;
+  font-family: monospace;
+  font-size: .72rem;
+  overflow-wrap: anywhere;
+  color: var(--ar-muted);
+}
+
+.ar-comment {
+  min-width: 180px;
+  max-width: 320px;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+.ar-status {
+  width: fit-content;
+  padding: 5px 10px;
+  border-radius: 8px;
+  font-weight: 700;
+  font-size: .78rem;
+}
+
+.ar-published {
+  background: #e5f3e8;
+  color: #174b35;
+}
+
+.ar-hidden {
+  background: #f9eadf;
+  color: #79471e;
+}
+
+.ar-moderation-reason {
+  margin-top: 8px;
+  max-width: 180px;
+  overflow-wrap: anywhere;
+}
+
+.ar-pagination {
+  justify-content: center;
+}
+
+.ar-feedback {
+  padding: 16px;
+  border: 1px solid var(--ar-border);
+  border-radius: 12px;
+  background: #f4f8f5;
+  overflow-wrap: anywhere;
+}
+
+.ar-feedback button {
+  margin-top: 12px;
+}
+
+.ar-success {
+  background: #e7f4e9;
+  color: #174b35;
+}
+
+.ar-error {
+  background: #fff1ef;
+  border-color: #edc5c0;
+  color: #8b3028;
+}
+
+.ar-policy {
+  border-left: 4px solid var(--ar-green);
+}
+
+.ar-dialog {
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  width: min(580px, calc(100% - 28px));
+  max-height: 90dvh;
+  overflow-y: auto;
+  padding: 24px;
+  border: 1px solid var(--ar-border);
+  border-radius: 20px;
+  background: white;
+  color: #20332a;
+}
+
+.ar-dialog::backdrop {
+  background: rgba(13, 35, 24, .68);
+}
+
+.ar-dialog form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.ar-dialog textarea {
+  resize: vertical;
+  min-height: 120px;
+}
+
+.ar-dialog .ar-comment {
+  max-width: none;
+  min-width: 0;
+  padding: 12px;
+  border-radius: 8px;
+  background: #f4f8f5;
+}
+
+.ar-dialog .ar-actions {
+  justify-content: flex-end;
+}
+
+.ar-visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (max-width: 760px) {
+  .ar-summary,
+  .ar-filters {
+    grid-template-columns: 1fr;
+  }
+
+  .ar-panel,
+  .ar-summary > div {
+    padding: 16px;
+  }
+
+  .ar-header .ar-actions,
+  .ar-dialog .ar-actions {
+    width: 100%;
+  }
+
+  .ar-actions button {
+    flex: 1 1 140px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .admin-ratings * {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+
+@media (forced-colors: active) {
+  .ar-status,
+  .ar-panel,
+  .ar-dialog,
+  .ar-feedback {
+    border: 1px solid CanvasText;
+  }
+}

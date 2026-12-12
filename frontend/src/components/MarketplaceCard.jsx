@@ -1,3 +1,4 @@
+import SellerReputation from './SellerReputation';
 import { useState } from 'react';
 
 const MODE_LABELS = {
@@ -92,7 +93,6 @@ export default function MarketplaceCard({
   onAddToCart,
   onExchange,
   onToggleFavorite,
-  onTryOn,
 }) {
   const mode = publication.mode ?? 'intercambio';
 
@@ -179,6 +179,11 @@ export default function MarketplaceCard({
           {publication.title}
         </h3>
 
+        <SellerReputation
+          key={publication.owner_id}
+          userId={publication.owner_id}
+        />
+
         <div className="marketplace-card-attributes">
           {publication.clothing_size && (
             <span>
@@ -253,18 +258,6 @@ export default function MarketplaceCard({
             </button>
           )}
 
-          {onTryOn && (
-            <button
-              type="button"
-              className="marketplace-studio-button"
-              disabled={!available || busy}
-              onClick={() =>
-                onTryOn(publication)
-              }
-            >
-              Probar en Studio
-            </button>
-          )}
 
           {onDetails && (
             <button

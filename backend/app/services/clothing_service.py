@@ -58,10 +58,13 @@ class ClothingService:
             "owner_id": clothing["owner_id"],
             "name": clothing["name"],
             "category": clothing["category"],
+            "subcategory": clothing.get("subcategory"),
             "color": clothing["color"],
             "size": clothing["size"],
             "description": clothing.get("description"),
             "image_data": clothing.get("image_data"),
+            "image_side": clothing.get("image_side"),
+            "image_back": clothing.get("image_back"),
             "created_at": clothing["created_at"],
         }
 

@@ -11,7 +11,7 @@ from pydantic import (
     model_validator,
 )
 
-from app.schemas.commerce import (
+from backend.app.schemas.commerce import (
     CheckoutCreate,
     CheckoutResponse,
 )

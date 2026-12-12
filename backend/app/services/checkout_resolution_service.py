@@ -4,9 +4,9 @@ import inspect
 
 from bson import ObjectId
 
-from app.services.checkout_service import CheckoutService
+from backend.app.services.checkout_service import CheckoutService
 
-from app.schemas.checkout_resolution import (
+from backend.app.schemas.checkout_resolution import (
     CheckoutResolutionAction,
     CheckoutResolutionRequest,
     CheckoutResolutionResponse,

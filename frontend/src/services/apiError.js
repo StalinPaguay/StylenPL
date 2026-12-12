@@ -59,7 +59,15 @@ function normalizeMessage(value, fallback) {
   }
 
   const message = value
-    .replace(/[\u0000-\u001F\u007F]/g, ' ')
+    .split('')
+    .map((character) => {
+      const code = character.charCodeAt(0);
+
+      return code <= 31 || code === 127
+        ? ' '
+        : character;
+    })
+    .join('')
     .trim();
 
   if (!message) {

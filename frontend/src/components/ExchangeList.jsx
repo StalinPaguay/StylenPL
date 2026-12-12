@@ -3,6 +3,34 @@ import FeedbackMessage from './FeedbackMessage'
 import ClothingImage from './ClothingImage'
 import { exchangeService } from '../services/exchangeService'
 
+
+const MODE_LABELS = {
+  intercambio: 'Intercambio',
+  venta: 'Venta',
+  ambos: 'Venta e intercambio',
+}
+
+const CONDITION_LABELS = {
+  nuevo: 'Nueva',
+  como_nuevo: 'Como nueva',
+  muy_bueno: 'Muy buena',
+  bueno: 'Buena',
+  aceptable: 'Aceptable',
+}
+
+const STATUS_LABELS = {
+  disponible: 'Disponible',
+  reservado: 'Reservado',
+  intercambiado: 'Intercambiado',
+  vendido: 'Vendido',
+  cancelado: 'Cancelado',
+}
+
+const PRICE_FORMAT = new Intl.NumberFormat('es-EC', {
+  style: 'currency',
+  currency: 'USD',
+})
+
 export default function ExchangeList({
   token,
   exchanges,
@@ -75,7 +103,7 @@ export default function ExchangeList({
       <FeedbackMessage type="success" message={success} />
 
       {exchanges.length === 0 ? (
-        <p>No tienes intercambios publicados.</p>
+        <p>No tienes prendas publicadas.</p>
       ) : (
         <ul className="exchange-photo-grid">
           {exchanges.map((exchange) => (
@@ -107,15 +135,38 @@ export default function ExchangeList({
               <strong>{exchange.title}</strong>
               <p>{exchange.description}</p>
 
+              <div className="rounded-xl border border-emerald-100 bg-emerald-50 p-3">
+                <p>
+                  <strong>Modalidad: </strong>
+                  {MODE_LABELS[exchange.mode || 'intercambio']}
+                </p>
+
+                <p>
+                  <strong>Condición: </strong>
+                  {CONDITION_LABELS[exchange.condition || 'bueno']}
+                </p>
+
+                {['venta', 'ambos'].includes(exchange.mode) &&
+                  Number.isInteger(exchange.price_cents) && (
+                    <p className="text-lg font-bold text-emerald-800">
+                      {PRICE_FORMAT.format(exchange.price_cents / 100)}
+                    </p>
+                  )}
+              </div>
+
+
+
               <p className="text-sm text-stone-600">
-                Estado: {exchange.status === 'disponible'
-                  ? 'Disponible'
-                  : exchange.status === 'reservado'
-                    ? 'Reservado'
-                    : 'Intercambiado'}
+                Estado: {
+                  STATUS_LABELS[exchange.status] ||
+                  exchange.status
+                }
               </p>
 
-              {exchange.status === 'reservado' && (
+              {exchange.status === 'reservado' &&
+                ['intercambio', 'ambos'].includes(
+                  exchange.mode || 'intercambio'
+                ) && (
                 <button
                   type="button"
                   disabled={busyId !== null}

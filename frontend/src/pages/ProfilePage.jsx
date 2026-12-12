@@ -113,7 +113,7 @@ export default function ProfilePage({ token, onPasswordChanged }) {
   }
 
   return (
-    <main className="mx-auto max-w-2xl px-4 py-8">
+    <main className="stylenpl-profile">
       <h1 className="mb-2 text-3xl font-bold">Mi perfil</h1>
       <p className="mb-6 text-gray-600">
         Consulta los datos de tu cuenta y actualiza tu nombre.
@@ -125,7 +125,8 @@ export default function ProfilePage({ token, onPasswordChanged }) {
       {loading ? (
         <p role="status">Cargando perfil...</p>
       ) : profile ? (
-        <section className="rounded-lg border p-6">
+        <section className="profile-card profile-personal">
+          <h2>Datos personales</h2>
           <form onSubmit={handleSubmit}>
             <label className="mb-2 block font-medium" htmlFor="profile-name">
               Nombre
@@ -176,7 +177,7 @@ export default function ProfilePage({ token, onPasswordChanged }) {
       )}
 
       {profile && !loading && (
-        <section className="mt-8 rounded-lg border p-6">
+        <section className="profile-card profile-security">
           <h2 className="mb-2 text-xl font-semibold">
             Cambiar contraseña
           </h2>

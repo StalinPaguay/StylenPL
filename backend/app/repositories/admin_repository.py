@@ -89,7 +89,22 @@ class AdminRepository:
         query = filters or {}
 
         cursor = (
-            self.exchanges.find(query)
+            self.exchanges.find(
+                query,
+                {
+                    "_id": 1,
+                    "owner_id": 1,
+                    "clothing_id": 1,
+                    "title": 1,
+                    "description": 1,
+                    "status": 1,
+                    "mode": 1,
+                    "price_cents": 1,
+                    "condition": 1,
+                    "currency": 1,
+                    "created_at": 1,
+                },
+            )
             .sort("_id", -1)
             .skip(skip)
             .limit(limit)
@@ -141,6 +156,9 @@ class AdminRepository:
             ),
             "completed_exchanges": await self.exchanges.count_documents(
                 {"status": "intercambiado"}
+            ),
+            "sold_exchanges": await self.exchanges.count_documents(
+                {"status": "vendido"}
             ),
             "total_requests": await self.requests.count_documents({}),
             "pending_requests": await self.requests.count_documents(
@@ -370,3 +388,50 @@ class AdminRepository:
                 )
 
         return True
+
+    async def require_active_admin(self, admin_id, session=None):
+        if not ObjectId.is_valid(admin_id):
+            raise PermissionError("Administrador no autorizado.")
+
+        admin = await self.users.find_one(
+            {
+                "_id": ObjectId(admin_id),
+                "role": "admin",
+                "is_active": True,
+            },
+            {"_id": 1},
+            session=session,
+        )
+
+        if admin is None:
+            raise PermissionError("Administrador no autorizado.")
+
+    async def record_rating_moderation(
+        self,
+        admin_id,
+        rating_id,
+        previous_status,
+        new_status,
+        reason,
+        session,
+    ):
+        if session is None or not session.in_transaction:
+            raise RuntimeError("La auditoria requiere una transaccion.")
+
+        await self.audit.insert_one(
+            {
+                "admin_id": admin_id,
+                "action": (
+                    "rating_hidden"
+                    if new_status == "oculta"
+                    else "rating_restored"
+                ),
+                "resource_type": "rating",
+                "resource_id": rating_id,
+                "previous_status": previous_status,
+                "new_status": new_status,
+                "reason": reason,
+                "created_at": datetime.now(timezone.utc),
+            },
+            session=session,
+        )

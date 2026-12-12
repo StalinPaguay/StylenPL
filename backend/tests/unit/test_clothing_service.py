@@ -46,12 +46,80 @@ async def test_list_clothing_by_owner():
 
 
 @pytest.mark.asyncio
-async def test_delete_clothing_by_owner():
+async def test_delete_clothing_by_owner(isolated_mongodb):
     repository = AsyncMock()
+    exchange_repository = AsyncMock()
+
+    repository.touch_by_owner.return_value = {
+        "_id": "507f1f77bcf86cd799439011"
+    }
     repository.delete.return_value = True
-    service = ClothingService(repository=repository)
+    exchange_repository.find_linked_publication.return_value = None
+
+    service = ClothingService(
+        repository=repository,
+        exchange_repository=exchange_repository,
+    )
 
     result = await service.delete("prenda123", "usuario123")
 
     assert result is True
-    repository.delete.assert_awaited_once_with("prenda123", "usuario123")
+
+    repository.touch_by_owner.assert_awaited_once_with(
+        "prenda123", "usuario123", session=isolated_mongodb
+    )
+
+    exchange_repository.find_linked_publication.assert_awaited_once_with(
+        "prenda123", "usuario123", session=isolated_mongodb
+    )
+
+    repository.delete.assert_awaited_once_with(
+        "prenda123", "usuario123", session=isolated_mongodb
+    )
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize(
+    "status",
+    ["disponible", "reservado", "vendido", "intercambiado"],
+)
+async def test_reject_delete_linked_clothing(status):
+    repository = AsyncMock()
+    exchange_repository = AsyncMock()
+
+    repository.touch_by_owner.return_value = {
+        "_id": "507f1f77bcf86cd799439011"
+    }
+
+    exchange_repository.find_linked_publication.return_value = {
+        "status": status
+    }
+
+    service = ClothingService(
+        repository=repository,
+        exchange_repository=exchange_repository,
+    )
+
+    with pytest.raises(ValueError):
+        await service.delete("prenda123", "usuario123")
+
+    repository.delete.assert_not_awaited()
+
+
+@pytest.mark.asyncio
+async def test_reject_delete_missing_or_foreign_clothing():
+    repository = AsyncMock()
+    exchange_repository = AsyncMock()
+
+    repository.touch_by_owner.return_value = None
+
+    service = ClothingService(
+        repository=repository,
+        exchange_repository=exchange_repository,
+    )
+
+    result = await service.delete("prenda123", "usuario123")
+
+    assert result is False
+    repository.delete.assert_not_awaited()
+    exchange_repository.find_linked_publication.assert_not_awaited()

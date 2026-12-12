@@ -184,7 +184,6 @@ function FavoritesWorkspace({
   onOpenCart,
   onAddToCart,
   onExchange,
-  onTryOn,
 }) {
   const {
     items,
@@ -352,7 +351,6 @@ function FavoritesWorkspace({
       busy: actionsDisabled,
       onAddToCart,
       onExchange,
-      onTryOn,
       onToggleFavorite: (item) =>
         handleRemove(item.id),
     };

@@ -20,10 +20,10 @@ from backend.app.schemas.commerce import (
     CheckoutResponse,
 )
 
-from app.controllers.checkout_resolution_controller import (
+from backend.app.controllers.checkout_resolution_controller import (
     CheckoutResolutionController,
 )
-from app.schemas.checkout_resolution import (
+from backend.app.schemas.checkout_resolution import (
     CheckoutResolutionRequest,
     CheckoutResolutionResponse,
 )
@@ -38,7 +38,9 @@ controller = CheckoutController()
 
 
 def authenticated_user_id(current_user):
-    if isinstance(current_user, dict):
+    if isinstance(current_user, str):
+        user_id = current_user
+    elif isinstance(current_user, dict):
         user_id = current_user.get("id")
     else:
         user_id = getattr(

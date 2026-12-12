@@ -41,7 +41,6 @@ export default function MarketplaceDetails({
   onAddToCart,
   onExchange,
   onToggleFavorite,
-  onTryOn,
 }) {
   const dialogRef = useRef(null);
   const closeRef = useRef(null);
@@ -163,7 +162,6 @@ export default function MarketplaceDetails({
             onAddToCart={onAddToCart}
             onExchange={onExchange}
             onToggleFavorite={onToggleFavorite}
-            onTryOn={onTryOn}
           />
 
           <section

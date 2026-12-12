@@ -355,6 +355,7 @@ function OrderDialog({
 }
 
 function OrdersHistory({
+  onRate,
   orders,
   userId,
   openDetails,
@@ -434,8 +435,8 @@ function OrdersHistory({
 
       <div className="orders-page-grid">
         {orders.orders.map((order) => (
+          <div key={order.id} className="rating-order-entry">
           <OrderCard
-            key={order.id}
               order={order}
               userId={userId}
               busy={orders.busy}
@@ -443,6 +444,25 @@ function OrdersHistory({
               onViewDetails={() => openDetails(order.id)}
               onViewReceipt={() => openReceipt(order.id)}
           />
+
+          {order.status === 'entregado' &&
+            typeof onRate === 'function' && (
+              <button
+                type="button"
+                className="rating-commercial-button"
+                disabled={orders.busy}
+                onClick={() =>
+                  onRate(
+                    'order',
+                    order.id,
+                    `Pedido ${order.id.slice(-8).toUpperCase()}`
+                  )
+                }
+              >
+                {'\u2605'} Calificar experiencia
+              </button>
+            )}
+          </div>
         ))}
       </div>
 
@@ -459,6 +479,7 @@ function OrdersHistory({
 }
 
 function OrdersWorkspace({
+  onRate,
   token,
   userId,
   initialReceiptId,
@@ -471,28 +492,23 @@ function OrdersWorkspace({
     enabled: true,
   });
 
-  const [dialog, setDialog] = useState(null);
+  const [dialog, setDialog] = useState(() =>
+    validId(initialReceiptId)
+      ? {
+          type: 'receipt',
+          orderId: initialReceiptId.toLowerCase(),
+        }
+      : null
+  );
 
-  const dialogRef = useRef(null);
+  const dialogRef = useRef(dialog);
 
   const openReceiptQuery = orders.openReceipt;
 
   useEffect(() => {
-    if (!validId(initialReceiptId)) {
-      return;
+    if (validId(initialReceiptId)) {
+      void openReceiptQuery(initialReceiptId.toLowerCase());
     }
-
-    const orderId = initialReceiptId.toLowerCase();
-
-    const selection = {
-      type: 'receipt',
-      orderId,
-    };
-
-    dialogRef.current = selection;
-    setDialog(selection);
-
-    void openReceiptQuery(orderId);
   }, [initialReceiptId, openReceiptQuery]);
 
   function selectDialog(value) {
@@ -631,6 +647,7 @@ function OrdersWorkspace({
       )}
 
       <OrdersHistory
+        onRate={onRate}
         orders={orders}
         userId={userId}
         openDetails={openDetails}
@@ -683,6 +700,7 @@ function OrdersWorkspace({
 }
 
 export default function OrdersPage({
+  onRate,
   token = null,
   userId = null,
   initialReceiptId = null,
@@ -713,7 +731,8 @@ export default function OrdersPage({
 
   return (
     <OrdersWorkspace
-      key={`${userId.toLowerCase()}:${token}`}
+      onRate={onRate}
+      key={`${userId.toLowerCase()}:${token}:${initialReceiptId || ""}`}
       token={token}
       userId={userId.toLowerCase()}
       initialReceiptId={

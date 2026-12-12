@@ -1,4 +1,4 @@
-﻿import { useState } from 'react'
+import { useState } from 'react'
 import FeedbackMessage from './FeedbackMessage'
 import { exchangeRequestService } from '../services/exchangeRequestService'
 
@@ -10,6 +10,7 @@ const STATUS_LABELS = {
 }
 
 export default function ExchangeRequestList({
+  onRate,
   token,
   sentRequests = [],
   receivedRequests = [],
@@ -177,6 +178,30 @@ export default function ExchangeRequestList({
             timeStyle: 'short',
           })}
         </p>
+
+        {request.status === 'aceptada' &&
+          typeof onRate === 'function' &&
+          (request.exchange_status === 'intercambiado' ||
+            exchanges.some(
+              (exchange) =>
+                exchange.id === request.exchange_id &&
+                exchange.status === 'intercambiado'
+            )) && (
+              <button
+                type="button"
+                className="rating-commercial-button"
+                disabled={busyId !== null || refreshing}
+                onClick={() =>
+                  onRate(
+                    'exchange',
+                    request.exchange_id,
+                    request.exchange_title || 'Intercambio completado'
+                  )
+                }
+              >
+                {'\u2605'} Calificar experiencia
+              </button>
+            )}
 
         {request.status === 'pendiente' && (
           <div className="exchange-request-actions">

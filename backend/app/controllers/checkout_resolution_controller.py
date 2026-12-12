@@ -11,12 +11,12 @@ from pymongo.errors import (
     PyMongoError,
 )
 
-from app.schemas.checkout_resolution import (
+from backend.app.schemas.checkout_resolution import (
     CheckoutResolutionRequest,
     CheckoutResolutionResponse,
 )
 
-from app.services.checkout_resolution_service import (
+from backend.app.services.checkout_resolution_service import (
     CheckoutResolutionService,
 )
 

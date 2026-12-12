@@ -5,7 +5,7 @@ import re
 
 from bson import ObjectId
 
-from app.schemas.checkout_resolution import (
+from backend.app.schemas.checkout_resolution import (
     CheckoutCancellationRecord,
 )
 

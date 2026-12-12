@@ -1,6 +1,8 @@
 """Servicio de publicaciones de intercambio."""
 
 import inspect
+
+from backend.app.services.notification_service import NotificationService
 from datetime import datetime, timezone
 
 from backend.app.repositories.clothing_repository import ClothingRepository
@@ -35,7 +37,10 @@ class ExchangeService:
             "currency": "USD",
             "created_at": exchange["created_at"],
             "image_data": clothing.get("image_data") if clothing else None,
+            "image_side": clothing.get("image_side") if clothing else None,
+            "image_back": clothing.get("image_back") if clothing else None,
             "clothing_category": clothing.get("category") if clothing else None,
+            "clothing_subcategory": clothing.get("subcategory") if clothing else None,
             "clothing_size": clothing.get("size") if clothing else None,
             "clothing_color": clothing.get("color") if clothing else None,
         }
@@ -183,9 +188,28 @@ class ExchangeService:
                         "La publicación ya no está disponible para eliminar."
                     )
 
-                await request_repository.reject_pending_by_exchange(
+                pending = await request_repository.find_for_notification(
+                    exchange_id,
+                    "pendiente",
+                    session=session,
+                )
+
+                rejected_count = await request_repository.reject_pending_by_exchange(
                     exchange_id, session=session
                 )
+
+                if rejected_count != len(pending):
+                    raise RuntimeError(
+                        "Conflicto al cerrar solicitudes pendientes"
+                    )
+
+                for rejected in pending:
+                    await NotificationService().emit(
+                        user_id=rejected["requester_id"],
+                        notification_type="exchange_request_rejected",
+                        resource_id=str(rejected["_id"]),
+                        session=session,
+                    )
 
         return True
 
@@ -201,14 +225,67 @@ class ExchangeService:
                 "Solo se puede finalizar una publicación que esté reservada."
             )
 
-        exchange = await self.repository.complete_if_reserved(
-            exchange_id, owner_id
+        from backend.app.database.mongodb import client
+        from backend.app.repositories.exchange_request_repository import (
+            ExchangeRequestRepository,
         )
 
-        if exchange is None:
-            raise ValueError(
-                "La publicación ya no está reservada o fue modificada."
-            )
+        request_repository = ExchangeRequestRepository()
+
+        session = client.start_session()
+
+        if inspect.isawaitable(session):
+            session = await session
+
+        async with session:
+            transaction = session.start_transaction()
+
+            if inspect.isawaitable(transaction):
+                transaction = await transaction
+
+            async with transaction:
+                exchange = await self.repository.complete_if_reserved(
+                    exchange_id,
+                    owner_id,
+                    session=session,
+                )
+
+                if exchange is None:
+                    raise ValueError(
+                        "La publicacion ya no esta reservada."
+                    )
+
+                accepted = await request_repository.find_for_notification(
+                    exchange_id,
+                    "aceptada",
+                    session=session,
+                )
+
+                if len(accepted) != 1:
+                    raise ValueError(
+                        "El intercambio requiere una solicitud aceptada."
+                    )
+
+                request = accepted[0]
+
+                if (
+                    request["owner_id"] != owner_id
+                    or request["requester_id"] == owner_id
+                ):
+                    raise ValueError(
+                        "Participantes del intercambio inconsistentes."
+                    )
+
+                for recipient_id in (
+                    owner_id,
+                    request["requester_id"],
+                ):
+                    await NotificationService().emit(
+                        user_id=recipient_id,
+                        notification_type="exchange_completed",
+                        resource_id=exchange_id,
+                        session=session,
+                    )
 
         return await self.serialize_with_clothing(exchange) if exchange else None
 

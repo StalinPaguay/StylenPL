@@ -145,7 +145,7 @@ class ExchangeRepository:
             return_document=True,
         )
 
-    async def complete_if_reserved(self, exchange_id: str, owner_id: str):
+    async def complete_if_reserved(self, exchange_id: str, owner_id: str, session=None):
         """Finalizar una publicación solo si continúa reservada."""
         if not ObjectId.is_valid(exchange_id):
             return None
@@ -158,6 +158,7 @@ class ExchangeRepository:
             },
             {"$set": {"status": "intercambiado"}},
             return_document=True,
+            session=session,
         )
     async def reserve_if_available(self, exchange_id: str, owner_id: str, session=None):
         """Reservar una publicación solo si continúa disponible."""

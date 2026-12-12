@@ -2,6 +2,8 @@ from pymongo.errors import DuplicateKeyError, OperationFailure
 """Reglas de negocio para solicitudes de intercambio."""
 
 import inspect
+
+from backend.app.services.notification_service import NotificationService
 from datetime import datetime, timezone
 
 from backend.app.repositories.exchange_repository import ExchangeRepository
@@ -76,6 +78,13 @@ class ExchangeRequestService:
 
                     created = await self.repository.create(
                         document, session=session
+                    )
+
+                    await NotificationService().emit(
+                        user_id=exchange["owner_id"],
+                        notification_type="exchange_request_received",
+                        resource_id=str(created["_id"]),
+                        session=session,
                     )
 
         except DuplicateKeyError as exc:
@@ -171,17 +180,78 @@ class ExchangeRequestService:
                     if updated is None:
                         raise ValueError("La solicitud ya fue procesada")
 
-                    await self.repository.reject_other_pending(
+                    pending = await self.repository.find_for_notification(
+                        item["exchange_id"],
+                        "pendiente",
+                        session=session,
+                    )
+
+                    rejected_count = await self.repository.reject_other_pending(
                         item["exchange_id"], request_id, session=session
+                    )
+
+                    if rejected_count != len(pending):
+                        raise RuntimeError(
+                            "Conflicto al rechazar solicitudes pendientes"
+                        )
+
+                    for rejected in pending:
+                        await NotificationService().emit(
+                            user_id=rejected["requester_id"],
+                            notification_type="exchange_request_rejected",
+                            resource_id=str(rejected["_id"]),
+                            session=session,
+                        )
+
+                    await NotificationService().emit(
+                        user_id=item["requester_id"],
+                        notification_type="exchange_request_accepted",
+                        resource_id=str(updated["_id"]),
+                        session=session,
                     )
 
             return await self.serialize_with_exchange_status(updated)
 
-        updated = await self.repository.update_status(
-            request_id, "pendiente", new_status
-        )
+        from backend.app.database.mongodb import client
 
-        if updated is None:
-            raise ValueError("La solicitud ya fue procesada")
+        session = client.start_session()
+
+        if inspect.isawaitable(session):
+            session = await session
+
+        async with session:
+            transaction = session.start_transaction()
+
+            if inspect.isawaitable(transaction):
+                transaction = await transaction
+
+            async with transaction:
+                updated = await self.repository.update_status(
+                    request_id,
+                    "pendiente",
+                    new_status,
+                    session=session,
+                )
+
+                if updated is None:
+                    raise ValueError("La solicitud ya fue procesada")
+
+                event_types = {
+                    "rechazada": "exchange_request_rejected",
+                    "cancelada": "exchange_request_cancelled",
+                }
+
+                recipient_id = (
+                    item["owner_id"]
+                    if new_status == "cancelada"
+                    else item["requester_id"]
+                )
+
+                await NotificationService().emit(
+                    user_id=recipient_id,
+                    notification_type=event_types[new_status],
+                    resource_id=str(updated["_id"]),
+                    session=session,
+                )
 
         return await self.serialize_with_exchange_status(updated)

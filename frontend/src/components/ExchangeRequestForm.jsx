@@ -1,8 +1,8 @@
-﻿import { useRef, useState } from 'react'
+import { useRef, useState } from 'react'
 import FeedbackMessage from './FeedbackMessage'
 import { exchangeRequestService } from '../services/exchangeRequestService'
 
-export default function ExchangeRequestForm({ token, exchange, onCreated, onUnavailable }) {
+export default function ExchangeRequestForm({ token, exchange, onCreated, onUnavailable, onBusyChange }) {
   const [message, setMessage] = useState('')
   const [loading, setLoading] = useState(false)
   const submittingRef = useRef(false)
@@ -18,6 +18,7 @@ export default function ExchangeRequestForm({ token, exchange, onCreated, onUnav
     setError('')
     setSuccess('')
     setLoading(true)
+    onBusyChange?.(true)
 
     try {
       const request = await exchangeRequestService.create(token, {
@@ -41,6 +42,7 @@ export default function ExchangeRequestForm({ token, exchange, onCreated, onUnav
     } finally {
       submittingRef.current = false
       setLoading(false)
+      onBusyChange?.(false)
     }
   }
 

@@ -1,0 +1,396 @@
+/* StylenPL - Personal sustainability */
+
+.sus-page {
+  --sus-green: #174b35;
+  --sus-text: #20332a;
+  --sus-muted: #52665a;
+  --sus-border: #dce6df;
+
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: clamp(16px, 3vw, 36px);
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  color: var(--sus-text);
+}
+
+.sus-page *,
+.sus-page *::before,
+.sus-page *::after {
+  box-sizing: border-box;
+}
+
+.sus-page h1,
+.sus-page h2,
+.sus-page h3,
+.sus-page p {
+  margin: 0;
+  overflow-wrap: break-word;
+}
+
+.sus-page p,
+.sus-page li {
+  line-height: 1.65;
+}
+
+.sus-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.sus-header > div {
+  flex: 1 1 420px;
+  min-width: 0;
+}
+
+.sus-eyebrow {
+  display: block;
+  color: var(--sus-green);
+  font-size: .76rem;
+  font-weight: 800;
+  letter-spacing: .12em;
+  margin-bottom: 10px;
+}
+
+.sus-header h1 {
+  font-size: clamp(1.8rem, 4vw, 2.8rem);
+  color: var(--sus-green);
+  line-height: 1.2;
+  font-weight: 800;
+  margin-bottom: 12px;
+}
+
+.sus-header p {
+  color: var(--sus-muted);
+}
+
+.sus-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  font-size: .88rem;
+  color: var(--sus-muted);
+}
+
+.sus-content {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.sus-hero {
+  background: linear-gradient(
+    125deg,
+    #123e2c,
+    #246448
+  );
+  color: #fff;
+  border-radius: 24px;
+  padding: clamp(24px, 5vw, 48px);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  overflow: hidden;
+  box-shadow: 0 12px 30px rgba(23, 75, 53, .12);
+}
+
+.sus-hero > div {
+  flex: 1;
+  min-width: 0;
+}
+
+.sus-hero-label {
+  font-size: .76rem;
+  letter-spacing: .12em;
+  font-weight: 800;
+  color: #d7f0df;
+}
+
+.sus-hero h2 {
+  font-size: clamp(1.2rem, 3vw, 1.8rem);
+  margin-top: 12px;
+  color: #fff;
+}
+
+.sus-hero-number {
+  display: block;
+  font-size: clamp(2.6rem, 7vw, 5rem);
+  line-height: 1.2;
+  font-weight: 800;
+  margin: 12px 0;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: break-word;
+}
+
+.sus-hero p {
+  max-width: 600px;
+  color: #e4f5e9;
+}
+
+.sus-hero-symbol {
+  font-size: clamp(3rem, 8vw, 7rem);
+  line-height: 1;
+  opacity: .45;
+  flex-shrink: 0;
+}
+
+.sus-grid {
+  display: grid;
+  grid-template-columns: repeat(
+    auto-fit,
+    minmax(min(100%, 210px), 1fr)
+  );
+  gap: 16px;
+}
+
+.sus-indicator {
+  min-width: 0;
+  padding: 22px;
+  background: #fff;
+  border: 1px solid var(--sus-border);
+  border-radius: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  box-shadow: 0 4px 16px rgba(23, 75, 53, .04);
+}
+
+.sus-icon {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  background: #edf6ef;
+  border-radius: 14px;
+  font-size: 1.45rem;
+}
+
+.sus-indicator h3 {
+  font-size: 1rem;
+  font-weight: 750;
+}
+
+.sus-number {
+  color: var(--sus-green);
+  font-size: 2.1rem;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: break-word;
+}
+
+.sus-indicator p {
+  color: var(--sus-muted);
+  font-size: .88rem;
+}
+
+.sus-methodology,
+.sus-actions,
+.sus-state,
+.sus-empty {
+  background: #fff;
+  border: 1px solid var(--sus-border);
+  border-radius: 18px;
+  padding: clamp(20px, 3vw, 30px);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.sus-methodology h2,
+.sus-actions h2,
+.sus-state h2,
+.sus-empty h2 {
+  font-size: 1.2rem;
+  color: var(--sus-green);
+  font-weight: 750;
+}
+
+.sus-methodology ul {
+  padding-left: 22px;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.sus-note {
+  background: #f2f6f3;
+  padding: 14px;
+  border-radius: 10px;
+  color: var(--sus-muted);
+  font-size: .88rem;
+}
+
+.sus-empty {
+  background: #f3f8f4;
+  align-items: flex-start;
+}
+
+.sus-state {
+  min-height: 220px;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+
+.sus-error {
+  border-color: #e8b7b7;
+  background: #fff8f8;
+}
+
+.sus-error h2 {
+  color: #8a2929;
+}
+
+.sus-action-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.sus-button {
+  min-height: 44px;
+  max-width: 100%;
+  padding: 11px 18px;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  font: inherit;
+  font-size: .9rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color .18s ease;
+}
+
+.sus-primary {
+  background: var(--sus-green);
+  color: #fff;
+}
+
+.sus-primary:hover:not(:disabled) {
+  background: #103b29;
+}
+
+.sus-secondary {
+  background: #fff;
+  border-color: #a8c2b1;
+  color: var(--sus-green);
+}
+
+.sus-secondary:hover:not(:disabled) {
+  background: #edf6ef;
+}
+
+.sus-button:focus-visible {
+  outline: 3px solid #23734d;
+  outline-offset: 4px;
+}
+
+.sus-button:disabled {
+  opacity: .55;
+  cursor: not-allowed;
+}
+
+.sus-spinner {
+  width: 34px;
+  height: 34px;
+  border: 3px solid #dce6df;
+  border-top-color: var(--sus-green);
+  border-radius: 50%;
+  animation: sus-spin .8s linear infinite;
+}
+
+@keyframes sus-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (max-width: 600px) {
+  .sus-page {
+    gap: 18px;
+  }
+
+  .sus-header > div {
+    flex-basis: 100%;
+  }
+
+  .sus-hero {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .sus-hero-symbol {
+    display: none;
+  }
+
+  .sus-action-buttons {
+    flex-direction: column;
+  }
+
+  .sus-action-buttons .sus-button,
+  .sus-header .sus-button {
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sus-spinner {
+    animation: none;
+  }
+
+  .sus-button {
+    transition: none;
+  }
+}
+
+
+/* STYLENPL SUSTAINABILITY LAYOUT FIX */
+
+#app-main-content .sus-page {
+    width: min(1280px, calc(100% - 48px));
+    max-width: 1280px;
+    min-width: 0;
+    margin: 24px auto 48px;
+    padding: 24px;
+    box-sizing: border-box;
+    background: transparent;
+    box-shadow: none;
+}
+
+#app-main-content .sus-page main {
+    width: 100%;
+    max-width: none;
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    background: transparent;
+    box-shadow: none;
+}
+
+#app-main-content .sus-page h1,
+#app-main-content .sus-page h2,
+#app-main-content .sus-page h3,
+#app-main-content .sus-page p {
+    word-break: normal;
+    overflow-wrap: break-word;
+}
+
+@media (max-width: 768px) {
+    #app-main-content .sus-page {
+        width: calc(100% - 24px);
+        margin: 16px auto 32px;
+        padding: 12px;
+    }
+}
+
+/* END STYLENPL SUSTAINABILITY LAYOUT FIX */

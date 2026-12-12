@@ -1,119 +1,18 @@
 import { useState } from "react";
 
-const USER_LINKS = [
-  {
-    id: "dashboard",
-    label: "Inicio",
-    icon: "\u{1F3E0}",
-  },
-  {
-    id: "wardrobe",
-    label: "Mi armario",
-    icon: "\u{1F455}",
-  },
-  {
-    id: "marketplace",
-    label: "Marketplace",
-    icon: "\u{1F6CD}",
-  },
-  {
-    id: "favorites",
-    label: "Mis favoritos",
-    icon: "\u{2665}",
-  },
-  {
-    id: "cart",
-    label: "Mi carrito",
-    icon: "\u{1F6D2}",
-  },
-  {
-    id: "checkout",
-    label: "Compra y recuperación",
-    icon: "\u{1F4B3}",
-  },
-  {
-    id: "orders",
-    label: "Compras y ventas",
-    icon: "\u{1F4E6}",
-  },
-  {
-    id: "exchanges",
-    label: "Intercambios",
-    icon: "\u{1F504}",
-  },
-  {
-    id: "profile",
-    label: "Mi perfil",
-    icon: "\u{1F464}",
-  },
-];
-
-const ADMIN_LINKS = [
-  {
-    id: "admin-dashboard",
-    label: "Panel administrativo",
-    icon: "\u{1F4CA}",
-  },
-  {
-    id: "admin-users",
-    label: "Gestión de usuarios",
-    icon: "\u{1F465}",
-  },
-  {
-    id: "admin-clothing",
-    label: "Prendas registradas",
-    icon: "\u{1F455}",
-  },
-  {
-    id: "admin-exchanges",
-    label: "Moderación",
-    icon: "\u{1F6E1}",
-  },
-  {
-    id: "admin-requests",
-    label: "Solicitudes",
-    icon: "\u{1F504}",
-  },
-  {
-    id: "admin-audit",
-    label: "Auditoría",
-    icon: "\u{1F4CB}",
-  },
-  {
-    id: "profile",
-    label: "Mi perfil",
-    icon: "\u{1F464}",
-  },
-];
-
-export function getAllowedPages(role) {
-  if (role === "admin") {
-    return ADMIN_LINKS.map((item) => item.id);
-  }
-
-  if (role === "user") {
-    return USER_LINKS.map((item) => item.id);
-  }
-
-  return [];
-}
-
-export function getDefaultPage(role) {
-  if (role === "admin") {
-    return "admin-dashboard";
-  }
-
-  if (role === "user") {
-    return "dashboard";
-  }
-
-  return null;
-}
+import {
+  USER_LINKS,
+  ADMIN_LINKS,
+  getAllowedPages,
+  getDefaultPage,
+} from "../utils/roleNavigation";
 
 export default function RoleNavigation({
   user,
   page,
   cartCount = 0,
+  notificationCount = 0,
+  notificationCounterError = false,
   onNavigate,
   onLogout,
 }) {
@@ -128,6 +27,19 @@ export default function RoleNavigation({
   }
 
   const isAdmin = user.role === "admin";
+
+  const safeNotificationCount =
+    Number.isSafeInteger(notificationCount) &&
+    notificationCount >= 0
+      ? notificationCount
+      : 0;
+
+  const notificationCountLabel =
+    notificationCounterError
+      ? "?"
+      : safeNotificationCount > 99
+        ? "99+"
+        : String(safeNotificationCount);
 
   const links = isAdmin
     ? ADMIN_LINKS
@@ -230,6 +142,13 @@ export default function RoleNavigation({
                   ? "page"
                   : undefined
               }
+              aria-label={
+                item.id === "notifications"
+                  ? notificationCounterError
+                    ? "Notificaciones, contador no disponible"
+                    : `Notificaciones, ${safeNotificationCount} sin leer`
+                  : undefined
+              }
               onClick={() => navigate(item.id)}
             >
               <span aria-hidden="true">
@@ -240,6 +159,8 @@ export default function RoleNavigation({
                 {item.label}
                 {item.id === "cart" &&
                   ` (${cartCount})`}
+                {item.id === "notifications" &&
+                  ` (${notificationCountLabel})`}
               </span>
             </button>
           ))}

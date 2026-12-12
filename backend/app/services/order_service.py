@@ -15,6 +15,8 @@ from backend.app.schemas.commerce import (
     PaymentResponse,
 )
 
+from backend.app.services.notification_service import NotificationService
+
 
 class OrderService:
     """Manage purchases, sales and simulated receipts."""
@@ -282,6 +284,25 @@ class OrderService:
                 "El pedido cambio durante la operacion. "
                 "Actualiza la informacion."
             )
+
+        event_types = {
+            "preparando": "order_preparing",
+            "enviado": "order_shipped",
+            "entregado": "order_delivered",
+        }
+
+        recipient_id = (
+            order["seller_id"]
+            if new_status == "entregado"
+            else order["buyer_id"]
+        )
+
+        await NotificationService().emit(
+            user_id=recipient_id,
+            notification_type=event_types[new_status],
+            resource_id=order_id,
+            session=session,
+        )
 
         return self.serialize_order(updated)
 

@@ -1,36 +1,52 @@
-import { useEffect, useState } from 'react'
+import { lazy, Suspense, useEffect, useState } from 'react'
 import HomePage from './pages/HomePage'
-import DashboardPage from './pages/DashboardPage'
 import AppFooter from './components/AppFooter'
 import LoginPage from './pages/LoginPage'
 import RegisterPage from './pages/RegisterPage'
-import WardrobePage from './pages/WardrobePage'
-import ExchangePage from './pages/ExchangePage'
-import MarketplacePage from './pages/MarketplacePage'
-import FavoritesPage from './pages/FavoritesPage'
+import CommercialExchangeDialog from './components/CommercialExchangeDialog'
 import useFavorites from './hooks/useFavorites'
-import CartPage from './pages/CartPage'
+import useNotifications from './hooks/useNotifications'
+import useRatings from './hooks/useRatings'
+import RatingDialog from './components/RatingDialog'
 import useCart from './hooks/useCart'
 import useCheckout from './hooks/useCheckout'
-import CheckoutPage from './pages/CheckoutPage'
-import CheckoutSuccessPage from './pages/CheckoutSuccessPage'
-import OrdersPage from './pages/OrdersPage'
-import ProfilePage from './pages/ProfilePage'
 import { sessionService } from './services/sessionService'
-import RoleNavigation, { getAllowedPages, getDefaultPage } from './components/RoleNavigation'
+import RoleNavigation from './components/RoleNavigation'
+import { getAllowedPages, getDefaultPage } from './utils/roleNavigation'
 import { useAuthenticatedUser } from './hooks/useAuthenticatedUser'
-import AdminDashboardPage from './pages/AdminDashboardPage'
-import AdminUsersPage from './pages/AdminUsersPage'
-import AdminClothingPage from './pages/AdminClothingPage'
-import AdminExchangesPage from './pages/AdminExchangesPage'
-import AdminRequestsPage from './pages/AdminRequestsPage'
-import AdminAuditPage from './pages/AdminAuditPage'
 import './App.css'
 
+const AdminCommercePage = lazy(() => import('./pages/AdminCommercePage'))
+const AdminCommerceDashboard = lazy(() => import('./pages/AdminCommerceDashboard'))
+const AdminRatingsPage = lazy(() => import('./pages/AdminRatingsPage'))
+const SustainabilityPage = lazy(() => import('./pages/SustainabilityPage'))
+const RatingsPage = lazy(() => import('./pages/RatingsPage'))
+const DashboardPage = lazy(() => import('./pages/DashboardPage'))
+const WardrobePage = lazy(() => import('./pages/WardrobePage'))
+const ExchangePage = lazy(() => import('./pages/ExchangePage'))
+const MarketplacePage = lazy(() => import('./pages/MarketplacePage'))
+const FavoritesPage = lazy(() => import('./pages/FavoritesPage'))
+const NotificationsPage = lazy(() => import('./pages/NotificationsPage'))
+const CartPage = lazy(() => import('./pages/CartPage'))
+const CheckoutPage = lazy(() => import('./pages/CheckoutPage'))
+const CheckoutSuccessPage = lazy(() => import('./pages/CheckoutSuccessPage'))
+const OrdersPage = lazy(() => import('./pages/OrdersPage'))
+const ProfilePage = lazy(() => import('./pages/ProfilePage'))
+const AdminDashboardPage = lazy(() => import('./pages/AdminDashboardPage'))
+const AdminUsersPage = lazy(() => import('./pages/AdminUsersPage'))
+const AdminClothingPage = lazy(() => import('./pages/AdminClothingPage'))
+const AdminExchangesPage = lazy(() => import('./pages/AdminExchangesPage'))
+const AdminRequestsPage = lazy(() => import('./pages/AdminRequestsPage'))
+const AdminAuditPage = lazy(() => import('./pages/AdminAuditPage'))
+
 function App() {
+  const [adminRatingBusy, setAdminRatingBusy] = useState(false);
   const [token, setToken] = useState(() => sessionService.getToken())
   const [page, setPage] = useState('dashboard')
   const [receiptRequest, setReceiptRequest] = useState(null)
+  const [exchangeRequest, setExchangeRequest] = useState(null)
+  const [exchangeBusy, setExchangeBusy] = useState(false)
+  const [ratingRequest, setRatingRequest] = useState(null)
   const [authPage, setAuthPage] = useState('home')
   const [sessionMessage, setSessionMessage] = useState('')
 
@@ -52,6 +68,24 @@ function App() {
       session.isStandardUser,
   })
 
+  const notifications = useNotifications({
+    token,
+    userId: session.user?.id ?? null,
+    enabled:
+      session.isAuthenticated &&
+      session.isStandardUser,
+    historyEnabled: page === 'notifications',
+  })
+
+  const ratings = useRatings({
+    token,
+    userId: session.user?.id ?? null,
+    enabled:
+      session.isAuthenticated &&
+      session.isStandardUser,
+    historyEnabled: page === 'ratings',
+  })
+
   const checkout = useCheckout({
     token,
     userId: session.user?.id ?? null,
@@ -62,13 +96,15 @@ function App() {
     onPurchased: shoppingCart.refreshCart,
   })
 
-  const commercialBusy = Boolean(
+  const commercialBusy = adminRatingBusy || Boolean(
     session.isAuthenticated &&
     session.isStandardUser &&
     (
       checkout.busy ||
       shoppingCart.busy ||
-      favorites.busy
+      favorites.busy ||
+      ratings.busy ||
+      exchangeBusy
     )
   )
 
@@ -113,6 +149,8 @@ function App() {
       sessionService.clearToken()
       setSessionMessage('Tu sesión ha expirado. Inicia sesión nuevamente.')
       setToken(null)
+      setRatingRequest(null)
+      setExchangeRequest(null)
       setReceiptRequest(null)
       setPage('dashboard')
       setAuthPage('login')
@@ -129,7 +167,9 @@ function App() {
     sessionService.saveToken(accessToken)
     setSessionMessage('')
     setToken(accessToken)
-    setReceiptRequest(null)
+    setRatingRequest(null)
+    setExchangeRequest(null)
+      setReceiptRequest(null)
     setPage('dashboard')
     window.scrollTo(0, 0)
   }
@@ -165,10 +205,57 @@ function App() {
       void favorites.refreshFavorites()
     }
 
-    setReceiptRequest(null)
+    setRatingRequest(null)
+    setExchangeRequest(null)
+      setReceiptRequest(null)
     setPage(destination)
     window.scrollTo(0, 0)
   }
+
+
+
+  function openRating(resourceType, resourceId, title = '') {
+    if (
+      commercialBusy ||
+      !session.isAuthenticated ||
+      !session.isStandardUser ||
+      !['order', 'exchange'].includes(resourceType) ||
+      typeof resourceId !== 'string' ||
+      !/^[a-f0-9]{24}$/.test(resourceId)
+    ) {
+      return
+    }
+
+    setRatingRequest({
+      userId: session.user.id,
+      resourceType,
+      resourceId,
+      title,
+    })
+  }
+
+  function openCommercialExchange(publication) {
+    if (
+      commercialBusy ||
+      !session.isAuthenticated ||
+      !session.isStandardUser ||
+      !publication ||
+      !/^[a-f0-9]{24}$/i.test(publication.id || '') ||
+      publication.owner_id === session.user.id ||
+      publication.status !== 'disponible' ||
+      !['intercambio', 'ambos'].includes(
+        publication.mode || 'intercambio'
+      )
+    ) {
+      return
+    }
+
+    setExchangeRequest({
+      userId: session.user.id,
+      publicationId: publication.id,
+    })
+  }
+
 
   function openCheckoutReceipt(orderId) {
     if (
@@ -205,7 +292,9 @@ function App() {
 
     sessionService.clearToken()
     setToken(null)
-    setReceiptRequest(null)
+    setRatingRequest(null)
+    setExchangeRequest(null)
+      setReceiptRequest(null)
     setPage('dashboard')
     setSessionMessage('')
     navigateAuth('home')
@@ -241,16 +330,9 @@ function App() {
       <>
         <LoginPage
           onLogin={handleLogin}
+          onRegister={() => navigateAuth('register')}
           sessionMessage={sessionMessage}
         />
-
-        <button
-          className="auth-navigation"
-          type="button"
-          onClick={() => navigateAuth('register')}
-        >
-          ¿No tienes cuenta? Regístrate
-        </button>
 
         <button
           className="auth-home-link"
@@ -321,7 +403,9 @@ function App() {
   function handlePasswordChanged() {
     sessionService.clearToken()
     setToken(null)
-    setReceiptRequest(null)
+    setRatingRequest(null)
+    setExchangeRequest(null)
+      setReceiptRequest(null)
     setPage('dashboard')
     setAuthPage('login')
 
@@ -361,6 +445,32 @@ function App() {
         case 'admin-requests':
           return <AdminRequestsPage {...adminProps} />
 
+        case 'admin-commerce':
+          return (
+            <AdminCommercePage
+              token={token}
+              onBack={() => navigatePage('admin-dashboard')}
+            />
+          );
+
+        case 'admin-commerce-dashboard':
+          return (
+            <AdminCommerceDashboard
+              token={token}
+              onBack={() => navigatePage('admin-dashboard')}
+              onOpenCommerce={() => navigatePage('admin-commerce')}
+            />
+          );
+
+        case 'admin-ratings':
+          return (
+            <AdminRatingsPage
+              token={token}
+              onBack={() => navigatePage('admin-dashboard')}
+              onBusyChange={setAdminRatingBusy}
+            />
+          );
+
         case 'admin-audit':
           return <AdminAuditPage {...adminProps} />
 
@@ -392,6 +502,7 @@ function App() {
         case 'marketplace':
           return (
             <MarketplacePage
+              onExchange={openCommercialExchange}
               user={session.user}
               favorites={favorites}
               cartIds={shoppingCart.cartIds}
@@ -412,9 +523,42 @@ function App() {
           )
 
 
+
+        case 'sustainability':
+          return (
+            <SustainabilityPage
+              token={token}
+              onBack={() => navigatePage('dashboard')}
+              onOpenMarketplace={() => navigatePage('marketplace')}
+              onOpenOrders={() => navigatePage('orders')}
+              onOpenExchanges={() => navigatePage('exchanges')}
+            />
+          );
+
+        case 'ratings':
+          return (
+            <RatingsPage
+              ratings={ratings}
+              onBack={() => navigatePage('dashboard')}
+              onOpenOrders={() => navigatePage('orders')}
+              onOpenExchanges={() => navigatePage('exchanges')}
+            />
+          );
+
+        case 'notifications':
+          return (
+            <NotificationsPage
+              key={session.user.id}
+              notifications={notifications}
+              onNavigate={navigatePage}
+              onBack={() => navigatePage('dashboard')}
+            />
+          )
+
         case 'favorites':
           return (
             <FavoritesPage
+              onExchange={openCommercialExchange}
               user={session.user}
               favorites={favorites}
               cartIds={shoppingCart.cartIds}
@@ -509,6 +653,7 @@ function App() {
         case 'orders':
           return (
             <OrdersPage
+              onRate={openRating}
               token={token}
               userId={session.user.id}
               initialReceiptId={
@@ -532,6 +677,7 @@ function App() {
         case 'exchanges':
           return (
             <ExchangePage
+              onRate={openRating}
               token={token}
               onBack={() => navigatePage('wardrobe')}
             />
@@ -558,6 +704,16 @@ function App() {
         key={session.user.id}
         user={session.user}
         page={activePage}
+        notificationCount={
+          session.isStandardUser
+            ? notifications.unreadCount
+            : 0
+        }
+        notificationCounterError={
+          session.isStandardUser
+            ? Boolean(notifications.counterError)
+            : false
+        }
         cartCount={
           session.isStandardUser
             ? shoppingCart.itemCount
@@ -596,8 +752,44 @@ function App() {
         className="app-main-content"
         tabIndex={-1}
       >
-        {renderPage()}
+        <Suspense
+          fallback={
+            <div
+              className="app-page-loading"
+              role="status"
+              aria-live="polite"
+            >
+              Cargando contenido...
+            </div>
+          }
+        >
+          {renderPage()}
+        </Suspense>
       </div>
+
+      {session.isStandardUser &&
+        exchangeRequest?.userId === session.user.id && (
+          <CommercialExchangeDialog
+            key={exchangeRequest.publicationId}
+            token={token}
+            userId={session.user.id}
+            publicationId={exchangeRequest.publicationId}
+            onBusyChange={setExchangeBusy}
+            onClose={() => setExchangeRequest(null)}
+          />
+        )}
+
+      {session.isStandardUser &&
+        ratingRequest?.userId === session.user.id && (
+          <RatingDialog
+            key={`${ratingRequest.resourceType}:${ratingRequest.resourceId}`}
+            ratings={ratings}
+            resourceType={ratingRequest.resourceType}
+            resourceId={ratingRequest.resourceId}
+            title={ratingRequest.title}
+            onClose={() => setRatingRequest(null)}
+          />
+        )}
 
       <AppFooter
         role={session.role}

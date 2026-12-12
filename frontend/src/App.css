@@ -3803,3 +3803,561 @@ form button {
     display: none;
   }
 }
+
+
+/* STYLENPL WORKSPACE WIDTH FIX */
+
+#app-main-content {
+    width: 100%;
+    max-width: none;
+    min-width: 0;
+    box-sizing: border-box;
+    align-self: stretch;
+}
+
+#app-main-content main.sus-page,
+#app-main-content main.notifications-page {
+    width: calc(100% - 48px) !important;
+    max-width: 1280px !important;
+    min-width: 0;
+    margin: 24px auto 48px;
+    padding: 24px;
+    box-sizing: border-box;
+    background: transparent;
+    box-shadow: none;
+}
+
+#app-main-content .notifications-hero {
+    flex-wrap: wrap;
+}
+
+#app-main-content .notifications-hero h1 {
+    color: #ffffff;
+    overflow-wrap: break-word;
+}
+
+#app-main-content .notifications-summary-card strong {
+    overflow-wrap: break-word;
+}
+
+@media (max-width: 768px) {
+    #app-main-content main.sus-page,
+    #app-main-content main.notifications-page {
+        width: calc(100% - 24px) !important;
+        margin: 16px auto 32px;
+        padding: 12px;
+    }
+}
+
+/* END STYLENPL WORKSPACE WIDTH FIX */
+
+
+/* STYLENPL AUTH NAVIGATION FIX */
+
+.login-register-section {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 24px;
+    padding-top: 20px;
+    border-top: 1px solid #e1e8e2;
+    color: #64736a;
+    font-size: 14px;
+}
+
+.login-register-section .login-register-link {
+    width: auto;
+    margin: 0;
+    padding: 8px;
+    border: none;
+    background: transparent;
+    color: #24563d;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: none;
+}
+
+.login-register-section .login-register-link:hover {
+    background: #edf4ee;
+    color: #174b35;
+    text-decoration: underline;
+}
+
+#root > .auth-home-link {
+    width: fit-content;
+    margin: 0 auto 32px;
+    padding: 12px 24px;
+    border: 1px solid #d5e2d8;
+    border-radius: 12px;
+    background: #ffffff;
+    color: #344f40;
+    text-decoration: none;
+    box-shadow: none;
+}
+
+#root > .auth-home-link:hover {
+    background: #e7eee5;
+}
+
+#root > .login-layout {
+    margin-bottom: 24px;
+}
+
+@media (max-width: 480px) {
+    .login-register-section {
+        flex-direction: column;
+        gap: 4px;
+    }
+}
+
+/* END STYLENPL AUTH NAVIGATION FIX */
+
+
+/* STYLENPL ADMIN COMMERCE FIX */
+
+#app-main-content main.ac-page {
+    width: calc(100% - 48px) !important;
+    max-width: 1440px !important;
+    min-width: 0;
+    margin: 28px auto 48px;
+    padding: 24px;
+    box-sizing: border-box;
+    background: transparent;
+    box-shadow: none;
+}
+
+#app-main-content .ac-page .ac-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 24px;
+    margin-bottom: 24px;
+}
+
+.ac-page .ac-header > div {
+    flex: 1 1 320px;
+    min-width: 0;
+}
+
+.ac-page .ac-header h1 {
+    font-size: clamp(28px, 3vw, 42px);
+    color: #234c39;
+    line-height: 1.2;
+    overflow-wrap: break-word;
+}
+
+.ac-page .ac-banner {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 24px;
+    margin-bottom: 24px;
+    background: #eaf2eb;
+    border: 1px solid #d0e0d3;
+    border-radius: 16px;
+}
+
+.ac-page .ac-panel {
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+    padding: 24px;
+    margin-bottom: 24px;
+    background: #ffffff;
+    border: 1px solid #dce5dc;
+    border-radius: 16px;
+    box-shadow: 0 4px 16px rgba(35, 76, 57, 0.05);
+}
+
+.ac-page .ac-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 24px;
+}
+
+.ac-page .ac-tabs button {
+    width: auto;
+    min-width: 140px;
+    padding: 12px 20px;
+}
+
+.ac-page .ac-filters {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) auto;
+    align-items: end;
+    gap: 16px;
+}
+
+.ac-page .ac-filter {
+    min-width: 0;
+}
+
+.ac-page .ac-filter select {
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+}
+
+.ac-page .ac-results-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin-bottom: 20px;
+}
+
+.ac-page .ac-table-wrapper {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    overflow-x: auto;
+}
+
+.ac-page .ac-table {
+    width: 100%;
+    min-width: 850px;
+    border-collapse: collapse;
+}
+
+.ac-page .ac-table th,
+.ac-page .ac-table td {
+    padding: 14px 16px;
+    text-align: left;
+    border-bottom: 1px solid #e4ebe4;
+}
+
+.ac-page .ac-table thead th {
+    background: #edf3ed;
+    color: #234c39;
+    font-weight: 700;
+}
+
+.ac-page .ac-table tbody tr:hover {
+    background: #f6f9f5;
+}
+
+.ac-page .ac-identifier {
+    display: inline-block;
+    max-width: 150px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    vertical-align: middle;
+}
+
+.ac-page .ac-pagination {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin-top: 24px;
+}
+
+.ac-page .ac-feedback {
+    padding: 36px 20px;
+    text-align: center;
+}
+
+.ac-page .ac-note {
+    text-align: center;
+    color: #64736a;
+}
+
+@media (max-width: 768px) {
+    #app-main-content main.ac-page {
+        width: calc(100% - 24px) !important;
+        margin: 16px auto 32px;
+        padding: 8px;
+    }
+
+    .ac-page .ac-panel,
+    .ac-page .ac-banner {
+        padding: 16px;
+    }
+
+    .ac-page .ac-filters {
+        grid-template-columns: 1fr;
+    }
+
+    .ac-page .ac-header > div {
+        flex-basis: 100%;
+    }
+
+    .ac-page .ac-tabs button {
+        flex: 1 1 120px;
+        min-width: 0;
+    }
+}
+
+/* END STYLENPL ADMIN COMMERCE FIX */
+
+
+/* STYLENPL ADMIN STATISTICS AND RATINGS FIX */
+
+#app-main-content main.acd-page,
+#app-main-content main.admin-ratings {
+    width: calc(100% - 48px) !important;
+    max-width: 1440px !important;
+    min-width: 0;
+    margin: 28px auto 48px;
+    padding: 24px;
+    box-sizing: border-box;
+    background: transparent;
+    box-shadow: none;
+}
+
+/* ESTADISTICAS */
+
+.acd-page .acd-header > div:first-child {
+    flex: 1 1 320px;
+    min-width: 0;
+}
+
+.acd-page .acd-section,
+.acd-page .acd-notice {
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+}
+
+.acd-page .acd-metrics {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr));
+    gap: 20px;
+}
+
+.acd-page .acd-charts {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+}
+
+.acd-page .acd-metric-value,
+.acd-page .acd-impact strong {
+    overflow-wrap: break-word;
+}
+
+.acd-page .acd-actions button {
+    width: auto;
+    margin: 0;
+}
+
+/* CALIFICACIONES */
+
+.admin-ratings .ar-header,
+.admin-ratings .ar-panel,
+.admin-ratings .ar-summary {
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+}
+
+.admin-ratings .ar-header > div:first-child {
+    min-width: 0;
+}
+
+.admin-ratings h1,
+.admin-ratings h2,
+.admin-ratings p {
+    word-break: normal;
+    overflow-wrap: break-word;
+}
+
+.admin-ratings .ar-summary {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.admin-ratings .ar-filters {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.admin-ratings .ar-filters label,
+.admin-ratings .ar-filters select {
+    min-width: 0;
+}
+
+.admin-ratings .ar-table-wrapper {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    overflow-x: auto;
+}
+
+.admin-ratings .ar-actions button,
+.admin-ratings .ar-pagination button {
+    width: auto;
+    margin: 0;
+}
+
+/* DISPOSITIVOS MOVILES */
+
+@media (max-width: 768px) {
+    #app-main-content main.acd-page,
+    #app-main-content main.admin-ratings {
+        width: calc(100% - 24px) !important;
+        margin: 16px auto 32px;
+        padding: 8px;
+    }
+
+    .acd-page .acd-charts,
+    .admin-ratings .ar-summary,
+    .admin-ratings .ar-filters {
+        grid-template-columns: 1fr;
+    }
+
+    .acd-page .acd-header > div:first-child {
+        flex-basis: auto;
+    }
+
+    .acd-page .acd-section,
+    .admin-ratings .ar-panel {
+        padding: 16px;
+    }
+
+    .acd-page .acd-actions,
+    .admin-ratings .ar-header .ar-actions {
+        width: 100%;
+    }
+}
+
+/* END STYLENPL ADMIN STATISTICS AND RATINGS FIX */
+
+
+/* STYLENPL PROFILE DESIGN FIX */
+
+#root main.stylenpl-profile {
+    width: calc(100% - 48px) !important;
+    max-width: 1000px !important;
+    min-width: 0;
+    margin: 28px auto 48px;
+    padding: 24px;
+    box-sizing: border-box;
+    background: transparent;
+    box-shadow: none;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+    gap: 24px;
+    color: #20382b;
+}
+
+.stylenpl-profile > :not(.profile-card) {
+    grid-column: 1 / -1;
+}
+
+.stylenpl-profile > h1 {
+    margin: 0;
+    font-size: clamp(28px, 4vw, 38px);
+    color: #174b35;
+}
+
+.stylenpl-profile > p {
+    margin: -12px 0 0;
+    color: #52665a;
+    line-height: 1.6;
+}
+
+.stylenpl-profile .profile-card {
+    width: 100%;
+    min-width: 0;
+    margin: 0;
+    padding: 28px;
+    box-sizing: border-box;
+    background: #ffffff;
+    border: 1px solid #dce6df;
+    border-radius: 20px;
+    box-shadow: 0 6px 24px rgba(23,75,53,0.06);
+}
+
+.stylenpl-profile .profile-card h2 {
+    color: #174b35;
+    font-size: 22px;
+    margin: 0 0 20px;
+}
+
+.stylenpl-profile .profile-card p {
+    color: #52665a;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.stylenpl-profile form {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin: 0;
+}
+
+.stylenpl-profile label {
+    color: #20382b;
+    font-size: 14px;
+    font-weight: 650;
+    margin: 0;
+}
+
+.stylenpl-profile input {
+    width: 100%;
+    min-width: 0;
+    min-height: 46px;
+    box-sizing: border-box;
+    padding: 12px 14px;
+    margin: 0 0 10px;
+    border: 1px solid #c5d5ca;
+    border-radius: 10px;
+    background: #ffffff;
+    color: #20382b;
+}
+
+.stylenpl-profile input[readonly] {
+    background: #f0f4f1;
+    color: #52665a;
+}
+
+.stylenpl-profile input:focus {
+    outline: 2px solid #287c54;
+    outline-offset: 2px;
+}
+
+.stylenpl-profile button[type="submit"] {
+    width: 100%;
+    min-height: 46px;
+    margin: 12px 0 0;
+    padding: 12px 18px;
+    background: #174b35;
+    color: #ffffff;
+    border: 1px solid #174b35;
+    border-radius: 10px;
+    font-weight: 650;
+    cursor: pointer;
+}
+
+.stylenpl-profile button[type="submit"]:hover:not(:disabled) {
+    background: #103b29;
+}
+
+.stylenpl-profile button[type="submit"]:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+@media (max-width: 768px) {
+    #root main.stylenpl-profile {
+        width: calc(100% - 24px) !important;
+        margin: 16px auto 32px;
+        padding: 8px;
+        grid-template-columns: minmax(0, 1fr);
+        gap: 18px;
+    }
+
+    .stylenpl-profile .profile-card {
+        padding: 20px;
+    }
+}
+
+/* END STYLENPL PROFILE DESIGN FIX */

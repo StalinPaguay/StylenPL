@@ -144,7 +144,7 @@ class AdminService:
 
         self.validate_filter(
             status,
-            ("disponible", "reservado", "intercambiado"),
+            ("disponible", "reservado", "intercambiado", "vendido"),
         )
 
         filters = {}

@@ -36,10 +36,12 @@ from backend.app.schemas.commerce import (
 )
 
 
-from app.repositories.checkout_resolution_repository import (
+from backend.app.repositories.checkout_resolution_repository import (
     CheckoutResolutionRepository,
 )
 from pymongo.write_concern import WriteConcern
+
+from backend.app.services.notification_service import NotificationService
 
 class CheckoutService:
     """Coordinate atomic simulated purchases."""
@@ -508,6 +510,13 @@ class CheckoutService:
 
             order_ids.append(order_id)
 
+            await NotificationService().emit(
+                user_id=seller_id,
+                notification_type="sale_confirmed",
+                resource_id=str(order_id),
+                session=session,
+            )
+
         publication_ids = [
             item.publication_id.lower()
             for item in data.items
@@ -539,6 +548,13 @@ class CheckoutService:
             raise ValueError(
                 "El carrito cambio durante la compra."
             )
+
+        await NotificationService().emit(
+            user_id=buyer_id,
+            notification_type="purchase_confirmed",
+            resource_id=checkout_id,
+            session=session,
+        )
 
         return await self.serialize_checkout(
             document,

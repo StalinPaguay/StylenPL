@@ -1,9 +1,12 @@
-import { getAllowedPages } from "./RoleNavigation";
+import { getAllowedPages } from "../utils/roleNavigation";
 
 const USER_LINKS = [
   { id: "dashboard", label: "Inicio" },
   { id: "wardrobe", label: "Mi armario" },
   { id: "marketplace", label: "Marketplace" },
+  { id: "sustainability", label: "Sostenibilidad" },
+  { id: "ratings", label: "Mis calificaciones" },
+  { id: "notifications", label: "Notificaciones" },
   { id: "favorites", label: "Mis favoritos" },
   { id: "cart", label: "Mi carrito" },
   { id: "checkout", label: "Compra y recuperación" },
@@ -33,6 +36,12 @@ const ADMIN_LINKS = [
     id: "admin-requests",
     label: "Solicitudes",
   },
+  { id: "admin-commerce", label: "Comercio" },
+  {
+    id: "admin-commerce-dashboard",
+    label: "Estadísticas comerciales",
+  },
+  { id: "admin-ratings", label: "Calificaciones" },
   {
     id: "admin-audit",
     label: "Auditoría",

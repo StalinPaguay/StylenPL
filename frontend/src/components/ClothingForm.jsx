@@ -5,10 +5,13 @@ import { clothingService } from '../services/clothingService'
 const initialForm = {
   name: '',
   category: 'camiseta',
+  subcategory: null,
   color: '',
   size: '',
   description: '',
   image_data: null,
+  image_side: null,
+  image_back: null,
 }
 
 export default function ClothingForm(props) {
@@ -18,10 +21,13 @@ export default function ClothingForm(props) {
 }
 
 function ClothingFormFields({ token, onCreated, editingClothing, onUpdated, onCancelEdit }) {
-  const [form, setForm] = useState(() => editingClothing ? { name: editingClothing.name, category: editingClothing.category, color: editingClothing.color, size: editingClothing.size, description: editingClothing.description ?? "", image_data: editingClothing.image_data ?? null } : { ...initialForm })
+  const [form, setForm] = useState(() => editingClothing ? { name: editingClothing.name, category: editingClothing.category, subcategory: editingClothing.subcategory ?? null, color: editingClothing.color, size: editingClothing.size, description: editingClothing.description ?? "", image_data: editingClothing.image_data ?? null,
+    image_side: editingClothing.image_side ?? null,
+    image_back: editingClothing.image_back ?? null } : { ...initialForm })
   const [error, setError] = useState('')
   const [loading, setLoading] = useState(false)
-  const [imageProcessing, setImageProcessing] = useState(false)
+  const [processingViews, setProcessingViews] = useState({})
+  const imageProcessing = Object.values(processingViews).some(Boolean)
 
   async function handleSubmit(event) {
     event.preventDefault()
@@ -49,7 +55,8 @@ function ClothingFormFields({ token, onCreated, editingClothing, onUpdated, onCa
     const { name, value } = event.target
     setForm((current) => ({
       ...current,
-      [name]: value,
+      [name]: name === 'subcategory' ? (value || null) : value,
+      ...(name === 'category' ? { subcategory: null } : {}),
     }))
   }
 
@@ -71,6 +78,26 @@ function ClothingFormFields({ token, onCreated, editingClothing, onUpdated, onCa
         <option value="otro">Otro</option>
       </select>
 
+      {form.category === 'accesorio' && (
+        <>
+          <label htmlFor="subcategory">Tipo de accesorio</label>
+          <select
+            id="subcategory"
+            name="subcategory"
+            value={form.subcategory ?? ''}
+            onChange={handleChange}
+            required
+          >
+            <option value="">Seleccionar accesorio</option>
+            <option value="cadenas">Cadena</option>
+            <option value="gorras">Gorra</option>
+            <option value="relojes">Reloj</option>
+            <option value="gafas">Gafas</option>
+            <option value="otros">Otro accesorio</option>
+          </select>
+        </>
+      )}
+
       <label htmlFor="color">Color</label>
       <input id="color" name="color" value={form.color} onChange={handleChange} required />
 
@@ -80,17 +107,36 @@ function ClothingFormFields({ token, onCreated, editingClothing, onUpdated, onCa
       <label htmlFor="description">Descripción</label>
       <textarea id="description" name="description" value={form.description} onChange={handleChange} />
 
-      <ClothingImagePicker
-        value={form.image_data}
-        disabled={loading}
-        onProcessingChange={setImageProcessing}
-        onChange={(imageData) => {
-          setForm((current) => ({
-            ...current,
-            image_data: imageData,
-          }))
-        }}
-      />
+      <section className="clothing-multiview">
+        <h3>Fotografias de la prenda</h3>
+        <p>Agrega fotografias de la prenda desde diferentes perspectivas.</p>
+
+        {[
+          { field: 'image_data', label: 'Vista frontal (0 grados)' },
+          { field: 'image_side', label: 'Vista lateral (90 grados)' },
+          { field: 'image_back', label: 'Vista posterior (180 grados)' },
+        ].map(({ field, label }) => (
+          <div key={field} className="clothing-view-picker">
+            <h4>{label}</h4>
+            <ClothingImagePicker
+              value={form[field]}
+              disabled={loading}
+              onProcessingChange={(busy) => {
+                setProcessingViews((current) => ({
+                  ...current,
+                  [field]: busy,
+                }))
+              }}
+              onChange={(imageData) => {
+                setForm((current) => ({
+                  ...current,
+                  [field]: imageData,
+                }))
+              }}
+            />
+          </div>
+        ))}
+      </section>
 
       {error && <p role="alert">{error}</p>}
 

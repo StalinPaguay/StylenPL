@@ -16,7 +16,45 @@ const STATUSES = {
     label: "Intercambiado",
     style: "admin-status-completed",
   },
+  vendido: {
+    label: "Vendido",
+    style: "admin-status-completed",
+  },
 };
+
+const MODES = {
+  venta: "Venta",
+  intercambio: "Intercambio",
+  ambos: "Venta e intercambio",
+};
+
+const CONDITIONS = {
+  nuevo: "Nuevo",
+  como_nuevo: "Como nuevo",
+  muy_bueno: "Muy bueno",
+  bueno: "Bueno",
+  aceptable: "Aceptable",
+};
+
+const moneyFormatter = new Intl.NumberFormat("es-EC", {
+  style: "currency",
+  currency: "USD",
+});
+
+function formatPrice(exchange) {
+  if (exchange.mode === "intercambio") {
+    return "Sin precio";
+  }
+
+  if (
+    !Number.isSafeInteger(exchange.price_cents) ||
+    exchange.price_cents < 1
+  ) {
+    return "No registrado";
+  }
+
+  return moneyFormatter.format(exchange.price_cents / 100);
+}
 
 function formatDate(value) {
   if (!value) {
@@ -307,6 +345,9 @@ export default function AdminExchangesPage({
                   <th scope="col">Publicación</th>
                   <th scope="col">Descripción</th>
                   <th scope="col">Estado</th>
+                  <th scope="col">Modalidad</th>
+                  <th scope="col">Precio USD</th>
+                  <th scope="col">Condición</th>
                   <th scope="col">Propietario (ID)</th>
                   <th scope="col">Prenda (ID)</th>
                   <th scope="col">Fecha de registro</th>
@@ -335,6 +376,16 @@ export default function AdminExchangesPage({
                         >
                           {state?.label || exchange.status}
                         </span>
+                      </td>
+
+                      <td>
+                        {MODES[exchange.mode] || "No registrada"}
+                      </td>
+
+                      <td>{formatPrice(exchange)}</td>
+
+                      <td>
+                        {CONDITIONS[exchange.condition] || "No registrada"}
                       </td>
 
                       <td>

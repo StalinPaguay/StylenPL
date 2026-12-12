@@ -209,12 +209,16 @@ export async function loadImageFromUrl(value) {
 
   } catch (error) {
     if (error.name === 'AbortError') {
-      throw new Error('La descarga de la fotografia tardo demasiado.')
+      throw new Error(
+        'La descarga de la fotografia tardo demasiado.',
+        { cause: error }
+      )
     }
 
     if (error instanceof TypeError) {
       throw new Error(
-        'El sitio no permite descargar esta imagen. Intenta otra URL o sube la fotografia desde tu dispositivo.'
+        'El sitio no permite descargar esta imagen. Intenta otra URL o sube la fotografia desde tu dispositivo.',
+        { cause: error }
       )
     }
 

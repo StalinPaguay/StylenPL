@@ -116,15 +116,22 @@ class ClothingBase(BaseModel):
 
     name: str = Field(min_length=2, max_length=100)
     category: ClothingCategory
+    subcategory: Literal[
+        "camisetas", "pantalones", "chaquetas",
+        "vestidos", "calzado", "cadenas",
+        "gorras", "relojes", "gafas", "otros"
+    ] | None = None
     color: str = Field(min_length=2, max_length=50)
     size: str = Field(min_length=1, max_length=20)
     description: str | None = Field(default=None, max_length=500)
     image_data: str | None = Field(default=None, max_length=1400000)
+    image_side: str | None = Field(default=None, max_length=1400000)
+    image_back: str | None = Field(default=None, max_length=1400000)
 
 class ClothingCreate(ClothingBase):
     """Datos para registrar una prenda."""
 
-    @field_validator("image_data")
+    @field_validator("image_data", "image_side", "image_back")
     @classmethod
     def check_image_data(cls, value):
         return validate_image_data(value)
@@ -143,12 +150,19 @@ class ClothingUpdate(BaseModel):
 
     name: str | None = Field(default=None, min_length=2, max_length=100)
     category: ClothingCategory | None = None
+    subcategory: Literal[
+        "camisetas", "pantalones", "chaquetas",
+        "vestidos", "calzado", "cadenas",
+        "gorras", "relojes", "gafas", "otros"
+    ] | None = None
     color: str | None = Field(default=None, min_length=2, max_length=50)
     size: str | None = Field(default=None, min_length=1, max_length=20)
     description: str | None = Field(default=None, max_length=500)
     image_data: str | None = Field(default=None, max_length=1400000)
+    image_side: str | None = Field(default=None, max_length=1400000)
+    image_back: str | None = Field(default=None, max_length=1400000)
 
-    @field_validator("image_data")
+    @field_validator("image_data", "image_side", "image_back")
     @classmethod
     def check_image_data(cls, value):
         return validate_image_data(value)
