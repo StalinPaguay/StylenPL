@@ -1,4 +1,4 @@
-﻿import os
+import os
 import json
 import time
 import base64
@@ -20,7 +20,7 @@ PASSWORD = os.environ.get(
 USERS = [
     ("Sofia Martinez", "sofia.demo@example.com"),
     ("Mateo Rodriguez", "mateo.demo@example.com"),
-    ("Valentina Torres", "valentina.demo@example.com"),
+
 ]
 
 def request(path, method="GET", data=None, token=None):
@@ -101,10 +101,10 @@ def load_catalog():
         (ROOT / "catalog.json").read_text(encoding="utf-8-sig")
     )
 
-    expected = {f"V2-{i:03d}" for i in range(1, 31)}
+    expected = {f"V2-{i:03d}" for i in range(1, 121)}
 
-    if len(catalog) != 30:
-        raise RuntimeError("El catalogo debe contener 30 prendas")
+    if len(catalog) != 120:
+        raise RuntimeError("El catalogo debe contener 120 prendas")
 
     if {item["demo_id"] for item in catalog} != expected:
         raise RuntimeError("Identificadores incorrectos")
@@ -121,7 +121,7 @@ def load_catalog():
         if image.stat().st_size > 80 * 1024:
             raise RuntimeError(f"Imagen demasiado pesada: {image.name}")
 
-        if item["owner_index"] not in (0, 1, 2):
+        if item["owner_index"] not in (0, 1):
             raise RuntimeError("Propietario incorrecto")
 
     return catalog

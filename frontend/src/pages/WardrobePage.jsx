@@ -2,10 +2,12 @@ import { useEffect, useState } from 'react'
 import ClothingForm from '../components/ClothingForm'
 import ClothingList from '../components/ClothingList'
 import WardrobeStats from '../components/WardrobeStats'
+import VirtualWardrobe from '../components/VirtualWardrobe'
 import { clothingService } from '../services/clothingService'
 
 export default function WardrobePage({ token, onLogout }) {
   const [clothes, setClothes] = useState([])
+  const [wardrobeTab, setWardrobeTab] = useState('prendas')
   const [editingClothing, setEditingClothing] = useState(null)
   const [error, setError] = useState('')
   const [loading, setLoading] = useState(true)
@@ -84,6 +86,26 @@ export default function WardrobePage({ token, onLogout }) {
       {loading && <p>Cargando prendas...</p>}
       {error && <p role="alert">{error}</p>}
 
+      <nav className="vw-main-tabs" aria-label="Mi armario">
+        <button
+          type="button"
+          className={wardrobeTab === 'prendas' ? 'vw-tab-active' : ''}
+          aria-pressed={wardrobeTab === 'prendas'}
+          onClick={() => setWardrobeTab('prendas')}
+        >
+          Mis prendas
+        </button>
+        <button
+          type="button"
+          className={wardrobeTab === 'virtual' ? 'vw-tab-active' : ''}
+          aria-pressed={wardrobeTab === 'virtual'}
+          onClick={() => setWardrobeTab('virtual')}
+        >
+          Armario virtual
+        </button>
+      </nav>
+
+      <div hidden={wardrobeTab !== 'prendas'}>
       <div className="wardrobe-content">
         <section className="wardrobe-form-card">
           <div className="wardrobe-card-heading">
@@ -123,6 +145,11 @@ export default function WardrobePage({ token, onLogout }) {
           )}
         </section>
       </div>
+      </div>
+
+      {wardrobeTab === 'virtual' && !loading && !error && (
+        <VirtualWardrobe key={token} token={token} clothes={clothes} />
+      )}
     </main>
   )
 }

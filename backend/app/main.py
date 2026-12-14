@@ -48,6 +48,9 @@ from backend.app.repositories.exchange_request_repository import ExchangeRequest
 
 
 
+from backend.app.repositories.outfit_repository import OutfitRepository
+from backend.app.views.routers.outfit_router import router as outfit_router
+
 from backend.app.core.config import settings
 
 from backend.app.views.routers.health import router as health_router
@@ -103,6 +106,7 @@ async def lifespan(app: FastAPI):
     await NotificationRepository().ensure_indexes()
 
     await RatingRepository().ensure_indexes()
+    await OutfitRepository().ensure_indexes()
 
     yield
 
@@ -129,6 +133,7 @@ app.include_router(health_router)
 app.include_router(auth_router)
 
 app.include_router(clothing_router)
+app.include_router(outfit_router)
 
 app.include_router(exchange_router)
 
